@@ -1,0 +1,20 @@
+{
+  "name": "Trancasa — Control de Patio CP3",
+  "short_name": "Patio CP3",
+  "description": "Sistema web de control de patio, unidades, cajas, QR y reportes de checklist diario (Trancasa).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2b090b",
+  "theme_color": "#b82329",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

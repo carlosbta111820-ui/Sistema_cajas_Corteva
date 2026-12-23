@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b090b"/>
+      <stop offset="52%" stop-color="#8e191e"/>
+      <stop offset="100%" stop-color="#b82329"/>
+    </linearGradient>
+    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Square App Background -->
+  <rect x="0" y="0" width="512" height="512" rx="108" fill="url(#bgGrad)"/>
+  <rect x="20" y="20" width="472" height="472" rx="90" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="4"/>
+
+  <!-- Subtle Ground Shadow & Line -->
+  <rect x="76" y="334" width="360" height="8" rx="4" fill="rgba(255,255,255,0.38)"/>
+
+  <!-- Trailer Silhouette (clean modern side profile) -->
+  <g>
+    <!-- Soft shadow beneath trailer (no filter bbox clipping) -->
+    <ellipse cx="236" cy="336" rx="146" ry="8" fill="rgba(0,0,0,0.28)"/>
+
+    <!-- Landing gear (front/right) -->
+    <rect x="330" y="280" width="12" height="48" rx="4" fill="#cbd5e1"/>
+    <rect x="322" y="320" width="28" height="8" rx="4" fill="#94a3b8"/>
+
+    <!-- Trailer Body -->
+    <rect x="86" y="150" width="292" height="134" rx="14" fill="url(#boxGrad)"/>
+    <!-- Vertical ribs -->
+    <line x1="138" y1="168" x2="138" y2="250" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+    <line x1="184" y1="168" x2="184" y2="250" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+    <line x1="230" y1="168" x2="230" y2="250" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+    <line x1="276" y1="168" x2="276" y2="250" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+    <line x1="322" y1="168" x2="322" y2="250" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Brand Stripe -->
+    <rect x="86" y="254" width="292" height="16" fill="#b82329"/>
+
+    <!-- Rear bumper bar & Chassis frame -->
+    <rect x="98" y="284" width="248" height="12" rx="4" fill="#64748b"/>
+
+    <!-- Tandem Rear Wheels -->
+    <circle cx="144" cy="306" r="28" fill="#0f172a"/>
+    <circle cx="144" cy="306" r="12" fill="#e2e8f0"/>
+    <circle cx="212" cy="306" r="28" fill="#0f172a"/>
+    <circle cx="212" cy="306" r="12" fill="#e2e8f0"/>
+  </g>
+
+  <!-- Checklist Verified Badge -->
+  <g>
+    <circle cx="386" cy="144" r="58" fill="rgba(0,0,0,0.22)" transform="translate(0,6)"/>
+    <circle cx="386" cy="144" r="54" fill="#15803d" stroke="#ffffff" stroke-width="9"/>
+    <path d="M360 145 L378 163 L414 126" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Bottom Pill with Vector-Drawn "CP3" (works on every OS/browser with zero font dependency) -->
+  <rect x="136" y="372" width="240" height="76" rx="38" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.26)" stroke-width="2.5"/>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- C -->
+    <path d="M216 394 A20 20 0 1 0 216 426"/>
+    <!-- P -->
+    <path d="M242 428 L242 392 L262 392 A10.5 10.5 0 0 1 262 413 L242 413"/>
+    <!-- 3 -->
+    <path d="M292 392 L310 392 A9.5 9.5 0 0 1 310 410 L298 410 M308 410 A9.5 9.5 0 0 1 308 428 L291 428"/>
+  </g>
+</svg>
