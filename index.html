@@ -260,4 +260,2873 @@
       gap: 10px;
       padding: 10px 12px;
       background: #ffffff;
-      border: 1px solid var
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .net-panel-title { font-size: 0.88rem; font-weight: 800; color: #0f172a; }
+    .net-panel-desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .net-panel-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .net-panel-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .net-signal-line { font-size: 0.74rem; color: #334155; font-weight: 600; margin-top: 8px; }
+
+    @media (max-width: 768px) {
+      .topbar { position: static; padding: 10px 12px; }
+      .topbar-inner { flex-direction: column; align-items: stretch; gap: 0; }
+      .topbar-head { width: 100%; }
+      .brand { gap: 9px; }
+      .brand-logo-wrap { padding: 3px 7px; border-radius: 8px; }
+      .brand-logo-wrap img { height: 26px; }
+      .brand h1 { font-size: 0.96rem; line-height: 1.2; }
+      .brand p { font-size: 0.7rem; }
+      .mobile-menu-btn { display: inline-flex; }
+      .top-actions {
+        display: none;
+        width: 100%;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255,255,255,0.18);
+        gap: 7px;
+      }
+      .top-actions.open { display: flex; }
+      .top-actions .btn { flex: 1 1 calc(50% - 7px); justify-content: center; }
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-light { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .btn-light:hover:not(:disabled) { background: rgba(255,255,255,0.24); }
+    .btn-light-accent { background: rgba(255,255,255,0.95); color: var(--primary); border-color: #ffffff; }
+    .btn-light-accent:hover:not(:disabled) { background: #fef2f2; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover:not(:disabled) { background: #166534; }
+    .btn-warn-soft { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .btn-warn-soft:hover:not(:disabled) { background: #fde68a; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover:not(:disabled) { background: #1e293b; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .btn-danger-soft:hover:not(:disabled) { background: #fecaca; }
+    .btn-sm { padding: 4px 8px; font-size: 0.74rem; border-radius: 6px; }
+    .btn-icon-svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .container { width: 100%; max-width: 100%; margin: 14px auto 0; padding: 0 14px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+
+    .kpi {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: var(--shadow);
+    }
+    .kpi:hover { transform: translateY(-1px); border-color: #94a3b8; }
+    .kpi.active { border-color: var(--primary); background: #fef2f2; }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-val { font-size: 1.6rem; font-weight: 800; margin-top: 2px; line-height: 1.1; }
+    .kpi-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+    .workspace { display: grid; grid-template-columns: 335px 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 1080px) { .workspace { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .card-header h2 { font-size: 0.95rem; font-weight: 700; }
+    .card-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-body { padding: 14px 16px; }
+
+    .form-group { margin-bottom: 11px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 0.76rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    input[type="text"], input[type="password"], input[type="date"], select, textarea {
+      width: 100%; padding: 8px 10px;
+      border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.85rem; font-family: inherit; color: var(--text); background: #fff;
+    }
+    input[readonly] { background: #f1f5f9; color: #475569; cursor: not-allowed; }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184, 35, 41, 0.16);
+    }
+    .input-upper { text-transform: uppercase; font-weight: 700; letter-spacing: 0.03em; }
+
+    .exist-alert {
+      display: none; margin-top: 5px; padding: 6px 9px; border-radius: 7px;
+      font-size: 0.74rem; font-weight: 600; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
+    }
+    .exist-alert.show { display: block; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      padding: 4px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;
+    }
+    .chip.selected { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+
+    .filters { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 1120px) { .filters { grid-template-columns: 1fr 1fr 1fr; } }
+    @media (max-width: 640px) { .filters { grid-template-columns: 1fr 1fr; } }
+
+    .table-wrap { overflow-x: auto; max-height: 740px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th {
+      position: sticky; top: 0; background: #f8fafc; z-index: 5;
+      text-align: left; padding: 10px 12px; font-size: 0.73rem;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+      border-bottom: 2px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #f8fafc; }
+    .col-nowrap { white-space: nowrap; }
+    .col-detalle { min-width: 240px; }
+
+    .chk-cell-wrap { display: inline-flex; align-items: center; gap: 5px; }
+    input[type="date"].chk-date {
+      width: 132px; min-width: 126px; padding: 4px 7px; border-radius: 7px;
+      font-size: 0.77rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+    }
+    input[type="date"].chk-date.chk-green { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+    input[type="date"].chk-date.chk-red { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+    input[type="date"].chk-date:disabled { opacity: 0.92; cursor: default; }
+    .btn-chk-hoy {
+      padding: 4px 7px; font-size: 0.7rem; font-weight: 700; border-radius: 6px;
+      background: #f8fafc; color: var(--primary); border: 1px solid #cbd5e1; cursor: pointer;
+    }
+    .btn-chk-hoy:hover { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .b-ok { background: var(--ok-bg); color: var(--ok); }
+    .b-loaded { background: var(--loaded-bg); color: var(--loaded); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+    .b-taller { background: var(--workshop-bg); color: var(--workshop); }
+    .b-out { background: var(--out-bg); color: var(--out); }
+    .b-de { background: var(--de-bg); color: var(--de); margin-left: 5px; }
+    .b-serie { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    .sem-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .sem-red { background: #fee2e2; color: #b91c1c; }
+    .sem-yellow { background: #fef3c7; color: #b45309; }
+    .sem-green { background: #dcfce7; color: #15803d; }
+    .sem-gray { background: #f1f5f9; color: #64748b; }
+
+    .tag-mini { display: inline-block; background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; margin: 1px 3px 2px 0; }
+    .row-actions { display: flex; flex-wrap: nowrap; gap: 4px; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 60; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 14px; width: 100%; max-width: 560px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25); overflow: hidden;
+      display: flex; flex-direction: column; max-height: 92vh;
+    }
+    .modal-xl { max-width: 1060px; }
+    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .modal-header-title { display: flex; align-items: center; gap: 8px; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1 1 auto; }
+    .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface-2); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    .modal-footer-end { justify-content: flex-end; }
+    .modal-footer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .rep-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 720px) { .rep-kpis { grid-template-columns: repeat(2, 1fr); } }
+    .rep-kpi { border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+    .rep-kpi.green { background: #f0fdf4; border-color: #bbf7d0; }
+    .rep-kpi.red { background: #fef2f2; border-color: #fecaca; }
+    .rep-kpi.gray { background: #f8fafc; border-color: #cbd5e1; }
+    .rep-kpi-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .rep-kpi-val { font-size: 1.45rem; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+    .rep-kpi-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .rep-progress-wrap { margin-bottom: 14px; }
+    .rep-progress-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .rep-progress-bar { height: 10px; border-radius: 999px; background: #fee2e2; overflow: hidden; border: 1px solid #fecaca; }
+    .rep-progress-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #15803d); border-radius: 999px; transition: width 0.25s ease; }
+    .rep-tabs { display: inline-flex; background: #f1f5f9; border: 1px solid var(--border); padding: 3px; border-radius: 10px; margin-bottom: 12px; gap: 4px; flex-wrap: wrap; }
+    .rep-tab { border: none; background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 7px; cursor: pointer; transition: all 0.15s; }
+    .rep-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
+    .rep-filters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+    .rep-filters-hist { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 820px) { .rep-filters { grid-template-columns: 1fr 1fr; } .rep-filters-hist { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .rep-filters, .rep-filters-hist { grid-template-columns: 1fr; } }
+    .rep-filter-field label { font-size: 0.69rem; margin-bottom: 3px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .rep-note { font-size: 0.75rem; color: #475569; background: #f8fafc; border: 1px solid var(--border); border-left: 3px solid #0369a1; padding: 7px 10px; border-radius: 6px; margin-bottom: 10px; }
+    .rep-table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: auto; max-height: 410px; }
+    .rep-table-wrap table { font-size: 0.8rem; }
+    .rep-table-wrap th { padding: 8px 10px; font-size: 0.7rem; }
+    .rep-table-wrap td { padding: 8px 10px; }
+
+    .about-box { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 8px 4px; }
+    .about-box img { height: 48px; width: auto; margin-bottom: 4px; }
+    .about-badge { display: inline-block; background: #fef2f2; color: var(--primary); border: 1px solid #fecaca; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em; }
+    .about-desc { font-size: 0.8rem; color: var(--muted); max-width: 340px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+      padding: 11px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 80;
+      transform: translateY(120%); opacity: 0; transition: all 0.25s ease;
+      max-width: calc(100vw - 40px);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.ok { background: #15803d; }
+    .toast.err { background: #b91c1c; }
+    .toast.warn { background: #b45309; }
+
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; }
+    .hist-item { padding: 8px 10px; border-left: 3px solid var(--primary); background: #f8fafc; margin-bottom: 8px; border-radius: 0 8px 8px 0; font-size: 0.8rem; }
+    .hist-meta { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-top-row">
+        <img class="login-logo-img" src="data:image/png;base64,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" alt="Trancasa" />
+        <div class="lang-switch lang-switch-dark" title="Idioma / Language">
+          <button type="button" id="btnLangLoginES" class="active" onclick="setLanguage('es')">ES</button>
+          <button type="button" id="btnLangLoginEN" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+      <h2 id="loginHeading">Control de Patio — Unidades y Cajas</h2>
+      <p id="loginDesc">Inicia sesión con tus credenciales asignadas para consultar o gestionar el inventario.</p>
+
+      <div id="loginError" class="login-error"></div>
+
+      <form onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label for="loginUser" id="lblLoginUser">Usuario</label>
+          <input type="text" id="loginUser" placeholder="Ej. monitoreo" required autocomplete="username" />
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="loginPass" id="lblLoginPass">Contraseña</label>
+          <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="btnLogin" class="btn btn-primary" style="width:100%; padding:10px;">Entrar al Sistema</button>
+      </form>
+
+      <div class="login-footer-note">
+        <a onclick="openAboutModal()" id="loginAboutLink">ⓘ About · Sistema de prueba — No oficial</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="appShell" style="display:none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-head">
+          <div class="brand">
+            <div class="brand-logo-wrap">
+              <img src="data:image/png;base64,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" alt="Trancasa" />
+            </div>
+            <div>
+              <h1 id="appMainTitle">Control de Patio — Unidades y Cajas</h1>
+              <p id="syncSubtitle">Conectando con Google Sheets...</p>
+            </div>
+          </div>
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <span id="connDotMobile" class="dot"></span>
+            <span id="mobileMenuLabel">☰ Menú</span>
+          </button>
+        </div>
+
+        <div class="top-actions" id="topActionsMenu">
+          <div class="user-pill">
+            <span id="userDisplayName">Usuario</span>
+            <span id="userRoleBadge" class="role-tag readonly">LECTURA</span>
+          </div>
+          <div class="conn-pill" onclick="openPendingQueueModal()" title="Control Online / Offline y pendientes">
+            <span id="connDot" class="dot"></span>
+            <span id="connText">Conectado</span>
+          </div>
+          <div class="lang-switch" title="Idioma / Language">
+            <button type="button" id="btnLangES" class="active" onclick="setLanguage('es')">ES</button>
+            <button type="button" id="btnLangEN" onclick="setLanguage('en')">EN</button>
+          </div>
+          <button type="button" id="btnChecklistReport" class="btn btn-light-accent" onclick="openChecklistReportModal(); closeMobileMenu();" title="Reportes del Checklist">
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+              <rect x="9" y="3" width="6" height="4" rx="1"/>
+              <path d="m9 14 2 2 4-4"/>
+            </svg>
+            <span id="lblBtnChecklistReport">Reportes Checklist</span>
+          </button>
+          <button type="button" id="btnInstallApp" class="btn btn-light" style="display:none;" onclick="promptInstallPWA(); closeMobileMenu();">Instalar App</button>
+          <button type="button" id="btnImportExcel" class="btn btn-light admin-only" onclick="openExcelModal(); closeMobileMenu();">Importar Excel (.xlsx)</button>
+          <button type="button" id="btnExportCSV" class="btn btn-light" onclick="exportCSV(); closeMobileMenu();">Exportar CSV</button>
+          <button type="button" id="btnSync" class="btn btn-light" onclick="syncFromCloud(true); closeMobileMenu();">Sincronizar</button>
+          <button type="button" id="btnAbout" class="btn btn-light" onclick="openAboutModal(); closeMobileMenu();">ⓘ About</button>
+          <button type="button" id="btnLogout" class="btn btn-light" onclick="logout(false)">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="offlineBanner" class="offline-banner"></div>
+
+    <main class="container">
+      <section class="kpis">
+        <div class="kpi active" id="kpi-ALL" onclick="setQuickFilter('ALL')">
+          <div class="kpi-label" id="kpiLblAll">Total Inventario</div>
+          <div class="kpi-val" id="statTotal">0</div>
+          <div class="kpi-sub" id="statSeries">TC: 0 · Serie B: 0 · GNR: 0</div>
+        </div>
+        <div class="kpi" id="kpi-Disponible" onclick="setQuickFilter('Disponible')">
+          <div class="kpi-label" id="kpiLblDisp">Disponibles (Vacías)</div>
+          <div class="kpi-val" style="color:var(--ok);" id="statDisp">0</div>
+          <div class="kpi-sub" id="kpiSubDisp">Listas para asignar</div>
+        </div>
+        <div class="kpi" id="kpi-Cargada" onclick="setQuickFilter('Cargada')">
+          <div class="kpi-label" id="kpiLblCarg">Cargadas</div>
+          <div class="kpi-val" style="color:var(--loaded);" id="statCarg">0</div>
+          <div class="kpi-sub" id="kpiSubCarg">Corteva / Corning / Clientes</div>
+        </div>
+        <div class="kpi" id="kpi-Dañada" onclick="setQuickFilter('Dañada')">
+          <div class="kpi-label" id="kpiLblDan">Dañadas</div>
+          <div class="kpi-val" style="color:var(--warn);" id="statDan">0</div>
+          <div class="kpi-sub" id="kpiSubDan">Requieren reparación</div>
+        </div>
+        <div class="kpi" id="kpi-Taller" onclick="setQuickFilter('Taller')">
+          <div class="kpi-label" id="kpiLblTal">En Taller</div>
+          <div class="kpi-val" style="color:var(--workshop);" id="statTal">0</div>
+          <div class="kpi-sub" id="kpiSubTal">En mantenimiento</div>
+        </div>
+        <div class="kpi" id="kpi-Fuera de Patio" onclick="setQuickFilter('Fuera de Patio')">
+          <div class="kpi-label" id="kpiLblOut">Fuera de Patio</div>
+          <div class="kpi-val" style="color:var(--out);" id="statOut">0</div>
+          <div class="kpi-sub" id="statVenc">Vencidas: 0</div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="card admin-only" id="captureCard">
+          <div class="card-header">
+            <h2 id="formTitle">Capturar / Actualizar Unidad</h2>
+            <button type="button" id="btnResetForm" class="btn btn-secondary btn-sm" onclick="resetForm()">Limpiar</button>
+          </div>
+          <div class="card-body">
+            <form onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <label for="fNumero" id="lblNumero">Número Económico *</label>
+                <input type="text" id="fNumero" class="input-upper" placeholder="Ej. TC152635, B992270, GNR308" required autocomplete="off" oninput="onNumeroInput()" />
+                <div id="existAlert" class="exist-alert"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fTipo" id="lblTipo">Tipo de Unidad</label>
+                  <select id="fTipo">
+                    <option value="TC (Caja Seca)">TC (Caja Seca)</option>
+                    <option value="Serie B">Serie B</option>
+                    <option value="GNR">GNR</option>
+                    <option value="Plataforma">Plataforma</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fEstado" id="lblEstado">Estado Operativo</label>
+                  <select id="fEstado" onchange="onEstadoChange()">
+                    <option value="Disponible">Disponible</option>
+                    <option value="Cargada">Cargada</option>
+                    <option value="Dañada">Dañada</option>
+                    <option value="Taller">Taller</option>
+                    <option value="Fuera de Patio">Fuera de Patio</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fPatio" id="lblPatio">Patio / Ubicación</label>
+                  <select id="fPatio">
+                    <option value="Patio 1">Patio 1</option>
+                    <option value="Patio 2">Patio 2</option>
+                    <option value="Patio Corteva">Patio Corteva</option>
+                    <option value="Taller">Taller</option>
+                    <option value="Tránsito / Externo">Tránsito / Externo</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fVigencia" id="lblVigencia">Vigencia / Verificación</label>
+                  <input type="text" id="fVigencia" placeholder="Ej. 2026-12-31 o VENCIDA" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fIngreso" id="lblIngreso">Fecha Ingreso (Auto)</label>
+                  <input type="date" id="fIngreso" />
+                </div>
+                <div class="form-group">
+                  <label for="fSalida" id="lblSalida">Fecha Salida (Auto)</label>
+                  <input type="date" id="fSalida" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fChecklist" id="lblChecklist">Checklist Físico</label>
+                  <input type="date" id="fChecklist" />
+                </div>
+                <div class="form-group" style="display:flex; align-items:flex-end; padding-bottom:6px;">
+                  <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0;">
+                    <input type="checkbox" id="fDE" style="width:16px; height:16px;" />
+                    <span id="lblDE">Doble Estiba (DE)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label id="lblDanos">Categorías de Daño</label>
+                <div class="chips" id="damageChips">
+                  <span class="chip" data-tag="Puertas / Herrajes" onclick="toggleChip(this)">Puertas / Herrajes</span>
+                  <span class="chip" data-tag="Techo / Filtración" onclick="toggleChip(this)">Techo / Filtración</span>
+                  <span class="chip" data-tag="Piso / Zoclo / Estructura" onclick="toggleChip(this)">Piso / Zoclo</span>
+                  <span class="chip" data-tag="Golpe Exterior" onclick="toggleChip(this)">Golpe Exterior</span>
+                  <span class="chip" data-tag="Llantas / Patines / Frenos" onclick="toggleChip(this)">Llantas / Patines</span>
+                  <span class="chip" data-tag="Luces / Eléctrico" onclick="toggleChip(this)">Luces / Eléctrico</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fObs" id="lblObs">Observaciones / Cliente / Sello / Mercancía</label>
+                <textarea id="fObs" rows="2" placeholder="Ej. CLIENTE: CORNING | SELLO: K96292 | RAM"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="fResp" id="lblResp">Operador / Responsable</label>
+                <input type="text" id="fResp" readonly />
+              </div>
+
+              <button type="submit" id="btnSubmit" class="btn btn-primary" style="width:100%;">Guardar Registro</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 id="tableMainTitle">Inventario Activo en Patio</h2>
+            <div class="card-header-right">
+              <button type="button" id="btnChecklistReportQuick" class="btn btn-secondary btn-sm" onclick="openChecklistReportModal()" title="Reportes del Checklist">
+                <svg class="btn-icon-svg" style="width:13px;height:13px;color:var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                  <rect x="9" y="3" width="6" height="4" rx="1"/>
+                  <path d="m9 14 2 2 4-4"/>
+                </svg>
+                <span id="lblBtnChecklistQuick">Reporte</span>
+              </button>
+              <span id="countLabel" style="font-size:0.8rem; font-weight:700; color:var(--muted);">0 unidades</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="filters">
+              <input type="text" id="qSearch" placeholder="Buscar económico, cliente, sello, daño..." oninput="renderTable()" />
+              <select id="qEstado" onchange="renderTable()">
+                <option value="ALL">Todos los estados</option>
+                <option value="Disponible">Disponible</option>
+                <option value="Cargada">Cargada</option>
+                <option value="Dañada">Dañada</option>
+                <option value="Taller">Taller</option>
+                <option value="Fuera de Patio">Fuera de Patio</option>
+                <option value="DE">Solo Doble Estiba</option>
+              </select>
+              <select id="qPatio" onchange="renderTable()">
+                <option value="ALL">Todos los patios</option>
+                <option value="Patio 1">Patio 1</option>
+                <option value="Patio 2">Patio 2</option>
+                <option value="Patio Corteva">Patio Corteva</option>
+                <option value="Taller">Taller</option>
+                <option value="Tránsito / Externo">Tránsito / Externo</option>
+              </select>
+              <select id="qTipo" onchange="renderTable()">
+                <option value="ALL">Todos los tipos</option>
+                <option value="TC (Caja Seca)">TC (Caja Seca)</option>
+                <option value="Serie B">Serie B</option>
+                <option value="GNR">GNR</option>
+                <option value="Plataforma">Plataforma</option>
+              </select>
+              <select id="qSemaforo" onchange="renderTable()">
+                <option value="ALL">Toda vigencia</option>
+                <option value="RED">Semáforo Rojo (Vencida)</option>
+                <option value="YELLOW">Semáforo Amarillo (Por vencer)</option>
+                <option value="GREEN">Semáforo Verde (Vigente)</option>
+              </select>
+              <select id="qChecklist" onchange="renderTable()">
+                <option value="ALL">Todo Checklist</option>
+                <option value="PENDIENTE">Pendiente Hoy (Rojo)</option>
+                <option value="HOY">Verificado Hoy (Verde)</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th id="thEconomico">Económico</th>
+                    <th id="thTipoPatio">Tipo / Patio</th>
+                    <th id="thEstado">Estado</th>
+                    <th id="thFechas">Fechas (Ing / Sal)</th>
+                    <th id="thVigencia">Vigencia</th>
+                    <th id="thChecklist">Checklist</th>
+                    <th class="col-detalle" id="thDetalle">Detalle / Daños / Mercancía</th>
+                    <th id="thAcciones">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyCajas"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL REPORTES DEL CHECKLIST -->
+  <div class="modal-backdrop" id="checklistReportModal">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <svg class="btn-icon-svg" style="width:20px;height:20px;color:var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="m9 14 2 2 4-4"/>
+          </svg>
+          <h3 id="repModalTitle">Reportes de Checklist Diario</h3>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('checklistReportModal')">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="rep-kpis">
+          <div class="rep-kpi">
+            <div class="rep-kpi-label" id="repKpiTotalLbl">Total Unidades</div>
+            <div class="rep-kpi-val" id="repKpiTotal">0</div>
+            <div class="rep-kpi-sub" id="repKpiTotalSub">Según filtros</div>
+          </div>
+          <div class="rep-kpi green">
+            <div class="rep-kpi-label" id="repKpiOkLbl">Verificadas</div>
+            <div class="rep-kpi-val" style="color:var(--ok);" id="repKpiOk">0</div>
+            <div class="rep-kpi-sub" id="repKpiOkPct">0%</div>
+          </div>
+          <div class="rep-kpi red">
+            <div class="rep-kpi-label" id="repKpiPendLbl">Pendientes</div>
+            <div class="rep-kpi-val" style="color:var(--danger);" id="repKpiPend">0</div>
+            <div class="rep-kpi-sub" id="repKpiPendPct">0%</div>
+          </div>
+          <div class="rep-kpi gray">
+            <div class="rep-kpi-label" id="repKpiNeverLbl">Sin Registro</div>
+            <div class="rep-kpi-val" style="color:#475569;" id="repKpiNever">0</div>
+            <div class="rep-kpi-sub" id="repKpiNeverSub">Nunca revisadas</div>
+          </div>
+        </div>
+
+        <div class="rep-progress-wrap">
+          <div class="rep-progress-head">
+            <span id="repProgLabel">Cumplimiento de Checklist</span>
+            <span id="repProgText">0 / 0 (0%)</span>
+          </div>
+          <div class="rep-progress-bar">
+            <div class="rep-progress-fill" id="repProgFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="rep-tabs">
+          <button type="button" class="rep-tab active" id="repTabStatus" onclick="switchReportTab('status')">Estatus por Unidad</button>
+          <button type="button" class="rep-tab" id="repTabHistory" onclick="switchReportTab('history')">Historial de Revisiones</button>
+        </div>
+
+        <div id="repPanelStatus">
+          <div class="rep-filters">
+            <div class="rep-filter-field">
+              <label for="repDate" id="lblRepDate">Fecha a auditar</label>
+              <input type="date" id="repDate" onchange="renderChecklistReport()" />
+            </div>
+            <div class="rep-filter-field">
+              <label for="repPatio" id="lblRepPatio">Patio</label>
+              <select id="repPatio" onchange="renderChecklistReport()">
+                <option value="ALL">Todos</option>
+                <option value="Patio 1">Patio 1</option>
+                <option value="Patio 2">Patio 2</option>
+                <option value="Patio Corteva">Patio Corteva</option>
+                <option value="Taller">Taller</option>
+                <option value="Tránsito / Externo">Tránsito / Externo</option>
+              </select>
+            </div>
+            <div class="rep-filter-field">
+              <label for="repEstado" id="lblRepEstado">Estado</label>
+              <select id="repEstado" onchange="renderChecklistReport()">
+                <option value="ALL">Todos</option>
+                <option value="Disponible">Disponible</option>
+                <option value="Cargada">Cargada</option>
+                <option value="Dañada">Dañada</option>
+                <option value="Taller">Taller</option>
+                <option value="Fuera de Patio">Fuera de Patio</option>
+              </select>
+            </div>
+            <div class="rep-filter-field">
+              <label for="repChkStatus" id="lblRepChkStatus">Estatus Checklist</label>
+              <select id="repChkStatus" onchange="renderChecklistReport()">
+                <option value="ALL">Todas</option>
+                <option value="VERIFICADA">Verificadas</option>
+                <option value="PENDIENTE">Pendientes</option>
+                <option value="NUNCA">Sin Registro</option>
+              </select>
+            </div>
+            <div class="rep-filter-field">
+              <label for="repSearch" id="lblRepSearch">Buscar</label>
+              <input type="text" id="repSearch" placeholder="Económico, responsable..." oninput="renderChecklistReport()" />
+            </div>
+          </div>
+
+          <div class="rep-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="rthEco">Económico</th>
+                  <th id="rthTipPat">Tipo / Patio</th>
+                  <th id="rthEst">Estado</th>
+                  <th id="rthUltChk">Último Checklist</th>
+                  <th id="rthChkStat">Estatus</th>
+                  <th id="rthDays">Antigüedad</th>
+                  <th id="rthResp">Responsable</th>
+                  <th id="rthObs">Observaciones</th>
+                  <th id="rthAct" class="admin-only">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="repStatusTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="repPanelHistory" style="display:none;">
+          <div class="rep-note" id="repHistNote">
+            Este historial recopila las revisiones de checklist guardadas en el historial interno de cada unidad (últimos 25 movimientos por caja).
+          </div>
+          <div class="rep-filters-hist">
+            <div class="rep-filter-field">
+              <label for="repFrom" id="lblRepFrom">Desde</label>
+              <input type="date" id="repFrom" onchange="renderChecklistReport()" />
+            </div>
+            <div class="rep-filter-field">
+              <label for="repTo" id="lblRepTo">Hasta</label>
+              <input type="date" id="repTo" onchange="renderChecklistReport()" />
+            </div>
+            <div class="rep-filter-field">
+              <label for="repHistSearch" id="lblRepHistSearch">Buscar</label>
+              <input type="text" id="repHistSearch" placeholder="Económico, responsable, detalle..." oninput="renderChecklistReport()" />
+            </div>
+          </div>
+
+          <div class="rep-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="hthFecha">Fecha / Hora</th>
+                  <th id="hthEco">Económico</th>
+                  <th id="hthPatio">Patio / Estado</th>
+                  <th id="hthDetalle">Detalle</th>
+                  <th id="hthResp">Responsable</th>
+                </tr>
+              </thead>
+              <tbody id="repHistTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span id="repFooterCount" style="font-size:0.78rem; font-weight:700; color:var(--muted);">0 registros</span>
+        <div class="modal-footer-actions">
+          <button type="button" id="btnRepExcel" class="btn btn-ok btn-sm" onclick="exportChecklistXLSX()">Excel (.xlsx)</button>
+          <button type="button" id="btnRepCSV" class="btn btn-secondary btn-sm" onclick="exportChecklistCSV()">CSV</button>
+          <button type="button" id="btnRepPrint" class="btn btn-primary btn-sm" onclick="printChecklistReport()">Imprimir / PDF</button>
+          <button type="button" id="btnCloseRep" class="btn btn-secondary btn-sm" onclick="closeModal('checklistReportModal')">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal About -->
+  <div class="modal-backdrop" id="aboutModal">
+    <div class="modal" style="max-width:430px;">
+      <div class="modal-header">
+        <h3 id="aboutModalTitle">About — Acerca del Sistema</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('aboutModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="about-box">
+          <img src="data:image/png;base64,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" alt="Trancasa" />
+          <div style="font-size:1.05rem; font-weight:800; color:#0f172a;" id="aboutSysName">Control de Patio — Unidades y Cajas (v3)</div>
+          <div class="about-badge" id="aboutEnvBadge">Sistema de prueba — No oficial</div>
+          <p class="about-desc" id="aboutDescText">
+            Este es un sistema de prueba no oficial. Los datos mostrados son únicamente para fines de evaluación y no constituyen registros oficiales.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer-end">
+        <button type="button" id="btnCloseAbout" class="btn btn-primary" onclick="closeModal('aboutModal')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Importar Excel -->
+  <div class="modal-backdrop" id="excelModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="excelModalTitle">Importar / Reemplazar desde Excel (.xlsx)</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('excelModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="excelFileInput" id="lblExcelFile">Selecciona el archivo de inventario</label>
+          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" onchange="parseExcelFile(event)" />
+        </div>
+        <div class="form-group">
+          <label for="excelMode" id="lblExcelMode">Modo de actualización en Google Sheets</label>
+          <select id="excelMode">
+            <option value="replace_all">Reemplazar inventario completo (borra los registros anteriores y deja solo este archivo)</option>
+            <option value="bulk_upsert">Fusionar / Actualizar (conserva cajas previas no incluidas)</option>
+          </select>
+        </div>
+        <div id="excelPreviewBox" style="font-size:0.82rem; color:#334155; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
+          Selecciona un archivo Excel para previsualizar las unidades detectadas.
+        </div>
+      </div>
+      <div class="modal-footer modal-footer-end">
+        <button type="button" id="btnCancelExcel" class="btn btn-secondary" onclick="closeModal('excelModal')">Cancelar</button>
+        <button type="button" id="btnUploadExcel" class="btn btn-primary" disabled onclick="uploadParsedExcel()">Subir a Google Sheets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Código QR -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-header">
+        <h3 id="qrTitle">Código QR</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-box">
+          <div id="qrCanvas"></div>
+          <strong id="qrSubtitle" style="font-size:1.15rem; letter-spacing:0.05em;"></strong>
+          <span id="qrMeta" style="font-size:0.8rem; color:var(--muted); text-align:center;"></span>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer-end">
+        <button type="button" id="btnCloseQR" class="btn btn-secondary" onclick="closeModal('qrModal')">Cerrar</button>
+        <button type="button" id="btnPrintQR" class="btn btn-primary" onclick="printQR()">Imprimir Etiqueta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Historial -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="histTitle">Historial de Unidad</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('historyModal')">✕</button>
+      </div>
+      <div class="modal-body" id="histBody"></div>
+      <div class="modal-footer modal-footer-end">
+        <button type="button" id="btnCloseHist" class="btn btn-secondary" onclick="closeModal('historyModal')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirmar Acción</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeConfirm(false)">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size:0.88rem; color:#334155;"></p>
+      </div>
+      <div class="modal-footer modal-footer-end">
+        <button type="button" id="btnConfirmCancel" class="btn btn-secondary" onclick="closeConfirm(false)">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirmOkBtn" onclick="closeConfirm(true)">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Control Online / Offline y Cola Pendiente -->
+  <div class="modal-backdrop" id="pendingQueueModal">
+    <div class="modal modal-xl" style="max-width:780px;">
+      <div class="modal-header">
+        <h3 id="pendingModalTitle">Conexión y cambios pendientes</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('pendingQueueModal')">✕</button>
+      </div>
+
+      <div id="netPanel" class="net-panel">
+        <div class="net-panel-head">
+          <div>
+            <div class="net-panel-title" id="netSwitchTitle">Interruptor Online / Offline</div>
+            <div class="net-panel-desc" id="netSwitchDesc">Apágalo en zonas con poca señal para trabajar rápido sin esperas ni errores. Se guarda en cola y se sube al volver a encenderlo.</div>
+          </div>
+          <div class="net-panel-btns">
+            <button type="button" id="btnTestSignal" class="btn btn-secondary btn-sm" onclick="testSignalSpeed()">Probar señal</button>
+            <button type="button" id="btnManualOffline" class="btn btn-dark btn-sm" onclick="toggleManualOffline()">Apagar (ir Offline)</button>
+          </div>
+        </div>
+        <div class="net-panel-actions">
+          <button type="button" id="btnPullCloud" class="btn btn-secondary btn-sm" onclick="syncFromCloud(true)">↻ Traer cambios</button>
+          <button type="button" id="btnPushCloud" class="btn btn-warn-soft btn-sm" onclick="flushOfflineQueue(true)">↑ Subir mis datos</button>
+        </div>
+        <div id="signalStatusText" class="net-signal-line">Listo para probar señal</div>
+      </div>
+
+      <div class="modal-body" id="pendingModalBody"></div>
+      <div class="modal-footer">
+        <span id="pendingModalCount" style="font-size:0.78rem; font-weight:700; color:var(--muted);">0 pendientes</span>
+        <div class="modal-footer-actions">
+          <button type="button" id="btnFlushPending" class="btn btn-ok btn-sm" onclick="flushOfflineQueue(true)">Transferir ahora</button>
+          <button type="button" id="btnClosePending" class="btn btn-secondary btn-sm" onclick="closeModal('pendingQueueModal')">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZ9TTQJfayuC3Wg1WlDzkbm3MJyfoZiYdvWBulfsT918xEWclncbiYf54-d5owOTuC/exec";
+    const SESSION_KEY = "cp3_auth_session_v1";
+    const CACHE_KEY = "cp3_offline_cache_v1";
+    const QUEUE_KEY = "cp3_offline_queue_v1";
+    const LANG_KEY = "cp3_lang_v1";
+    const MANUAL_OFFLINE_KEY = "cp3_manual_offline_v1";
+    const FETCH_TIMEOUT_MS = 15000;
+    const LOGO_DATA_URL = "data:image/png;base64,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";
+
+    const _memStore = {};
+    function storageRead(key) {
+      try { const v = window.localStorage.getItem(key); if (v !== null) return v; } catch (e) {}
+      try { const v = window.sessionStorage.getItem(key); if (v !== null) return v; } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(_memStore, key) ? _memStore[key] : null;
+    }
+    function storageWrite(key, value) {
+      _memStore[key] = value;
+      try { window.localStorage.setItem(key, value); return; } catch (e) {
+        if (typeof showToast === "function" && typeof t === "function") showToast(t().localQuotaWarn, "warn");
+      }
+      try { window.sessionStorage.setItem(key, value); } catch (e) {}
+    }
+    function storageRemove(key) {
+      delete _memStore[key];
+      try { window.localStorage.removeItem(key); } catch (e) {}
+      try { window.sessionStorage.removeItem(key); } catch (e) {}
+    }
+    function safeGetSession() {
+      try { const raw = storageRead(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+    function safeSetSession(obj) { storageWrite(SESSION_KEY, JSON.stringify(obj)); }
+    function safeClearSession(preserveQueue = false) {
+      storageRemove(SESSION_KEY);
+      storageRemove(CACHE_KEY);
+      if (!preserveQueue) storageRemove(QUEUE_KEY);
+    }
+    function saveOfflineCache(items, config, serverTime) {
+      storageWrite(CACHE_KEY, JSON.stringify({ items: items || [], config: config || {}, serverTime: serverTime || "" }));
+    }
+    function loadOfflineCache() {
+      try { const raw = storageRead(CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+    function loadOfflineQueue() {
+      try {
+        const raw = storageRead(QUEUE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+    function saveOfflineQueue(list) { storageWrite(QUEUE_KEY, JSON.stringify(Array.isArray(list) ? list : [])); }
+    function getSavedLang() {
+      try { return window.localStorage.getItem(LANG_KEY) || window.sessionStorage.getItem(LANG_KEY) || _memStore[LANG_KEY] || "es"; }
+      catch (e) { return _memStore[LANG_KEY] || "es"; }
+    }
+    function saveLang(lang) {
+      _memStore[LANG_KEY] = lang;
+      try { window.localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      try { window.sessionStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function escAttr(str) {
+      return String(str ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    let currentLang = getSavedLang();
+    let currentAuth = null;
+    let cajas = [];
+    let appConfig = { DIAS_AVISO_VIGENCIA: 7 };
+    let parsedExcelItems = [];
+    let confirmResolver = null;
+    let lastServerTime = "";
+    let lastSyncMode = "connecting";
+    let lastSyncErr = "";
+    let currentReportTab = "status";
+    let deferredInstallPrompt = null;
+    let offlineQueue = loadOfflineQueue();
+    let isFlushingQueue = false;
+    let flushTimerId = null;
+    let manualOffline = storageRead(MANUAL_OFFLINE_KEY) === "1";
+
+    function isEffectivelyOnline() {
+      return navigator.onLine && !manualOffline;
+    }
+
+    function updateManualOfflineUI() {
+      const btn = document.getElementById("btnManualOffline");
+      const panel = document.getElementById("netPanel");
+      const pullBtn = document.getElementById("btnPullCloud");
+      const pushBtn = document.getElementById("btnPushCloud");
+      const isEn = currentLang === "en";
+      if (btn) {
+        if (manualOffline) {
+          btn.textContent = isEn ? "Turn on (go Online)" : "Encender (ir Online)";
+          btn.style.background = "#15803d";
+        } else {
+          btn.textContent = isEn ? "Turn off (go Offline)" : "Apagar (ir Offline)";
+          btn.style.background = "#0f172a";
+        }
+      }
+      if (panel) panel.classList.toggle("is-offline", !isEffectivelyOnline());
+      if (pullBtn) pullBtn.disabled = !isEffectivelyOnline() || isFlushingQueue;
+      if (pushBtn) pushBtn.disabled = offlineQueue.length === 0 || !isEffectivelyOnline() || isFlushingQueue;
+    }
+
+    function toggleManualOffline() {
+      manualOffline = !manualOffline;
+      storageWrite(MANUAL_OFFLINE_KEY, manualOffline ? "1" : "0");
+      updateManualOfflineUI();
+      if (manualOffline) {
+        lastSyncMode = "offline";
+        updateConnUI("offline");
+        showToast(currentLang === "en" ? "Manual Offline mode enabled. Changes stay on this device." : "Modo Offline manual activado. Todo se guarda en el teléfono.", "warn");
+      } else {
+        showToast(currentLang === "en" ? "Online mode enabled. Syncing..." : "Modo Online activado. Sincronizando...", "ok");
+        if (offlineQueue.length > 0) flushOfflineQueue(true);
+        else syncFromCloud(true);
+      }
+      if (document.getElementById("pendingQueueModal").classList.contains("open")) {
+        renderPendingQueueModal();
+      }
+    }
+
+    async function testSignalSpeed() {
+      const out = document.getElementById("signalStatusText");
+      if (!out) return;
+      if (!navigator.onLine) {
+        out.textContent = currentLang === "en" ? "No network signal on this device." : "Sin señal de red en el dispositivo.";
+        return;
+      }
+      out.textContent = currentLang === "en" ? "Testing signal..." : "Probando señal...";
+      const t0 = performance.now();
+      try {
+        const sep = GOOGLE_SCRIPT_URL.includes("?") ? "&" : "?";
+        await fetchWithTimeout(`${GOOGLE_SCRIPT_URL}${sep}ping=${Date.now()}`, { method: "GET", redirect: "follow" }, 10000);
+        const secs = ((performance.now() - t0) / 1000).toFixed(1);
+        const n = Number(secs);
+        const quality = currentLang === "en"
+          ? (n <= 4 ? "good" : (n <= 8 ? "fair" : "slow"))
+          : (n <= 4 ? "buena" : (n <= 8 ? "regular" : "lenta"));
+        out.textContent = currentLang === "en"
+          ? `Last check: ${getLocalTimestampStr()} · Signal: ${quality} (${secs} s)`
+          : `Última prueba: ${getLocalTimestampStr()} · Señal: ${quality} (${secs} s)`;
+      } catch (e) {
+        out.textContent = currentLang === "en"
+          ? "No response from server (consider switching Offline)."
+          : "Sin respuesta del servidor (conviene activar modo Offline).";
+      }
+    }
+
+    const I18N = {
+      es: {
+        appTitle: "Control de Patio — Unidades y Cajas",
+        loginDesc: "Inicia sesión con tus credenciales asignadas para consultar o gestionar el inventario.",
+        lblLoginUser: "Usuario",
+        phLoginUser: "Ej. monitoreo",
+        lblLoginPass: "Contraseña",
+        btnLogin: "Entrar al Sistema",
+        btnLoginChecking: "Verificando credenciales...",
+        sessionExpired: "Tu sesión expiró. Por favor vuelve a iniciar sesión.",
+        loginAboutLink: "ⓘ About · Sistema de prueba — No oficial",
+        mobileMenu: "☰ Menú",
+        roleReadonly: "SOLO LECTURA",
+        connConnecting: "Conectando con Google Sheets...",
+        connOnlinePill: "Conectado",
+        connOfflinePill: "Offline",
+        connSyncing: "Sincronizando...",
+        connSaving: "Guardando...",
+        connError: "Error de conexión",
+        offlineActionBlocked: "Sin conexión a internet. Reconecta para guardar cambios.",
+        offlineBannerEmpty: "Modo Offline: puedes seguir trabajando. Los cambios se guardarán en este teléfono.",
+        offlineBannerPending: (n) => `Modo Offline: ${n} cambio${n === 1 ? "" : "s"} pendiente${n === 1 ? "" : "s"} en este teléfono.`,
+        onlineBannerPending: (n) => `Conexión disponible: ${n} cambio${n === 1 ? "" : "s"} pendiente${n === 1 ? "" : "s"} por transferir.`,
+        btnViewPending: "Control / Pendientes",
+        btnTransferNow: "Transferir ahora",
+        btnSyncPending: (n) => `Sincronizar (${n})`,
+        connFlushing: "Transfiriendo...",
+        connPendingPill: (n) => `${n} pend.`,
+        offlineReplaceBlocked: "La importación masiva desde Excel requiere conexión a internet.",
+        toastQueuedChecklist: (n, d) => `Checklist ${n} guardado en el teléfono${d ? " (" + d + ")" : ""}. Se subirá al recuperar red.`,
+        toastQueuedUnit: (n) => `Unidad ${n} guardada en el teléfono. Se subirá al recuperar red.`,
+        toastQueuedDelete: (n) => `Baja de ${n} en cola offline. Se aplicará al recuperar red.`,
+        toastQueueFlushed: (n) => `${n} cambio${n === 1 ? "" : "s"} transferido${n === 1 ? "" : "s"} a Google Sheets`,
+        toastQueuePartial: (ok, rem) => `Se transfirieron ${ok}; quedan ${rem} pendiente${rem === 1 ? "" : "s"}.`,
+        toastQueueEmpty: "No hay cambios pendientes por transferir.",
+        pendingModalTitle: "Conexión y cambios pendientes",
+        pendingEmpty: "Todos los cambios ya están sincronizados con Google Sheets.",
+        pendingCountLabel: (n) => `${n} pendiente${n === 1 ? "" : "s"}`,
+        pendingBadge: "Pend.",
+        pendingBadgeTitle: "Cambio guardado localmente, pendiente de subir a Google Sheets",
+        pendingColTime: "Hora",
+        pendingColUnit: "Económico",
+        pendingColAction: "Acción",
+        pendingColDetail: "Detalle",
+        btnDiscardOp: "Descartar",
+        discardOpTitle: "Descartar cambio pendiente",
+        discardOpMsg: (num) => `¿Quitar de la cola el cambio pendiente de ${num}? Al sincronizar con Sheets se recuperará el estado del servidor.`,
+        logoutPendingTitle: "Cambios sin transferir",
+        logoutPendingMsg: (n) => `Tienes ${n} cambio${n === 1 ? "" : "s"} guardado${n === 1 ? "" : "s"} solo en este teléfono. Si sales ahora se perderán.`,
+        btnLogoutAnyway: "Salir y perder cambios",
+        actChecklist: "Checklist",
+        actUpsert: "Guardar / Editar",
+        actDelete: "Baja / Eliminar",
+        localHistTag: "Offline",
+        flushingSub: (cur, tot) => `Transfiriendo cambio ${cur} de ${tot}...`,
+        localQuotaWarn: "Almacenamiento local lleno. Conéctate para sincronizar cuanto antes.",
+        pendingServerErr: "Error del servidor",
+        offlineSub: (t, n) => `Offline · Caché: ${t || "—"} · ${n} unidades`,
+        syncedSub: (t, n) => `Sincronizado: ${t} · ${n} unidades`,
+        updatedSub: (t, n) => `Actualizado: ${t} · ${n} unidades`,
+        btnChecklistReport: "Reportes Checklist",
+        btnChecklistQuick: "Reporte",
+        btnInstallApp: "Instalar App",
+        btnImportExcel: "Importar Excel (.xlsx)",
+        btnExportCSV: "Exportar CSV",
+        btnSync: "Sincronizar",
+        btnAbout: "ⓘ About",
+        btnLogout: "Salir",
+        kpiAll: "Total Inventario",
+        kpiSeries: (tc, sb, gnr) => `TC: ${tc} · Serie B: ${sb} · GNR: ${gnr}`,
+        kpiDisp: "Disponibles (Vacías)",
+        kpiSubDisp: "Listas para asignar",
+        kpiCarg: "Cargadas",
+        kpiSubCarg: "Corteva / Corning / Clientes",
+        kpiDan: "Dañadas",
+        kpiSubDan: "Requieren reparación",
+        kpiTal: "En Taller",
+        kpiSubTal: "En mantenimiento",
+        kpiOut: "Fuera de Patio",
+        kpiVenc: (v) => `Vencidas: ${v}`,
+        formTitleNew: "Capturar / Actualizar Unidad",
+        formTitleEdit: (num) => `Editando Unidad: ${num}`,
+        btnResetForm: "Limpiar",
+        lblNumero: "Número Económico *",
+        phNumero: "Ej. TC152635, B992270, GNR308",
+        existAlert: (est, pat) => `Unidad existente (${est} · ${pat}). Se actualizará su registro.`,
+        lblTipo: "Tipo de Unidad",
+        lblEstado: "Estado Operativo",
+        lblPatio: "Patio / Ubicación",
+        lblVigencia: "Vigencia / Verificación",
+        phVigencia: "Ej. 2026-12-31 o VENCIDA",
+        lblIngreso: "Fecha Ingreso (Auto)",
+        lblSalida: "Fecha Salida (Auto)",
+        lblChecklist: "Checklist Físico",
+        lblDE: "Doble Estiba (DE)",
+        lblDanos: "Categorías de Daño",
+        lblObs: "Observaciones / Cliente / Sello / Mercancía",
+        phObs: "Ej. CLIENTE: CORNING | SELLO: K96292 | RAM",
+        lblResp: "Operador / Responsable",
+        btnSubmitNew: "Guardar Registro",
+        btnSubmitEdit: "Actualizar Unidad",
+        tableMainTitle: "Inventario Activo en Patio",
+        countLabel: (f, t) => `${f} de ${t} unidades`,
+        phSearch: "Buscar económico, cliente, sello, daño...",
+        optAllEstados: "Todos los estados",
+        optOnlyDE: "Solo Doble Estiba",
+        optAllPatios: "Todos los patios",
+        optAllTipos: "Todos los tipos",
+        optAllSem: "Toda vigencia",
+        optSemRed: "Semáforo Rojo (Vencida)",
+        optSemYellow: "Semáforo Amarillo (Por vencer)",
+        optSemGreen: "Semáforo Verde (Vigente)",
+        optAllChk: "Todo Checklist",
+        optChkPend: "Pendiente Hoy (Rojo)",
+        optChkHoy: "Verificado Hoy (Verde)",
+        thEconomico: "Económico",
+        thTipoPatio: "Tipo / Patio",
+        thEstado: "Estado",
+        thFechas: "Fechas (Ing / Sal)",
+        thVigencia: "Vigencia",
+        thChecklist: "Checklist",
+        thDetalle: "Detalle / Daños / Mercancía",
+        thAcciones: "Acciones",
+        noResults: "Sin resultados para los filtros seleccionados.",
+        btnHoy: "Hoy",
+        titleHoy: (d) => `Marcar revisado hoy (${d})`,
+        btnEditar: "Editar",
+        semNoInfo: "Sin info",
+        semExpired: (v) => `Vencida (${v})`,
+        semExpiring: (d) => `Por vencer (${d}d)`,
+        semValid: (v) => `Vigente (${v})`,
+        repModalTitle: "Reportes de Checklist Diario",
+        repKpiTotalLbl: "Total Unidades",
+        repKpiTotalSub: "Según filtros",
+        repKpiOkLbl: "Verificadas",
+        repKpiPendLbl: "Pendientes",
+        repKpiNeverLbl: "Sin Registro",
+        repKpiNeverSub: "Nunca revisadas",
+        repProgLabel: (d) => `Cumplimiento de Checklist (${d})`,
+        repTabStatus: "Estatus por Unidad",
+        repTabHistory: "Historial de Revisiones",
+        lblRepDate: "Fecha a auditar",
+        lblRepPatio: "Patio",
+        lblRepEstado: "Estado",
+        lblRepChkStatus: "Estatus Checklist",
+        lblRepSearch: "Buscar",
+        phRepSearch: "Económico, responsable...",
+        optRepAll: "Todos",
+        optRepAllF: "Todas",
+        optRepVer: "Verificadas",
+        optRepPend: "Pendientes",
+        optRepNever: "Sin Registro",
+        rthEco: "Económico",
+        rthTipPat: "Tipo / Patio",
+        rthEst: "Estado",
+        rthUltChk: "Último Checklist",
+        rthChkStat: "Estatus",
+        rthDays: "Antigüedad",
+        rthResp: "Responsable",
+        rthObs: "Observaciones",
+        rthAct: "Acción",
+        repStatusOk: "Verificada",
+        repStatusPend: "Pendiente",
+        repStatusNever: "Sin registro",
+        repAgeToday: "Hoy",
+        repAgeOneDay: "Hace 1 día",
+        repAgeDays: (d) => `Hace ${d} días`,
+        repAgeFuture: (d) => `En ${d} días`,
+        repHistNote: "Este historial recopila las revisiones de checklist guardadas en el historial interno de cada unidad (últimos 25 movimientos por caja).",
+        lblRepFrom: "Desde",
+        lblRepTo: "Hasta",
+        lblRepHistSearch: "Buscar",
+        phRepHistSearch: "Económico, responsable, detalle...",
+        hthFecha: "Fecha / Hora",
+        hthEco: "Económico",
+        hthPatio: "Patio / Estado",
+        hthDetalle: "Detalle",
+        hthResp: "Responsable",
+        repNoStatusRows: "Sin unidades para los filtros seleccionados.",
+        repNoHistRows: "Sin revisiones de checklist registradas en el rango seleccionado.",
+        repFooterRows: (n, kind) => `${n} ${kind}`,
+        repKindUnits: "unidades",
+        repKindRecords: "registros",
+        repBtnExcel: "Excel (.xlsx)",
+        repBtnCSV: "CSV",
+        repBtnPrint: "Imprimir / PDF",
+        repPrintTitle: "Reporte de Checklist Diario — Control de Patio",
+        repGeneratedAt: "Generado",
+        repAuditDate: "Fecha auditada",
+        repRange: "Rango",
+        aboutModalTitle: "About — Acerca del Sistema",
+        aboutSysName: "Control de Patio — Unidades y Cajas (v3)",
+        aboutEnvBadge: "Sistema de prueba — No oficial",
+        aboutDescText: "Este es un sistema de prueba no oficial. Los datos mostrados son únicamente para fines de evaluación y no constituyen registros oficiales.",
+        btnClose: "Cerrar",
+        excelModalTitle: "Importar / Reemplazar desde Excel (.xlsx)",
+        lblExcelFile: "Selecciona el archivo de inventario",
+        lblExcelMode: "Modo de actualización en Google Sheets",
+        optExcelReplace: "Reemplazar inventario completo (borra los registros anteriores y deja solo este archivo)",
+        optExcelMerge: "Fusionar / Actualizar (conserva cajas previas no incluidas)",
+        excelPreviewEmpty: "Selecciona un archivo Excel para previsualizar las unidades detectadas.",
+        excelNoValid: "No se detectaron unidades válidas en la hoja seleccionada.",
+        excelPreviewSummary: (n, sh, c, d, disp, t, o) => `<strong>${n} unidades únicas listas</strong> (hoja: <code>${escHtml(sh)}</code>)<br/>Cargadas: <b>${c}</b> · Dañadas: <b>${d}</b> · Disponibles: <b>${disp}</b> · Taller: <b>${t}</b> · Fuera: <b>${o}</b>`,
+        btnCancel: "Cancelar",
+        btnUploadExcel: "Subir a Google Sheets",
+        btnUploadingExcel: "Subiendo...",
+        qrTitle: (n) => `Código QR — ${n}`,
+        btnPrintQR: "Imprimir Etiqueta",
+        histTitle: (n) => `Historial — ${n}`,
+        histEmpty: "Sin movimientos registrados.",
+        delTitle: (n) => `Eliminar unidad ${n}`,
+        delMsg: (n) => `¿Seguro que deseas dar de baja la unidad ${n} del inventario activo? (Quedará registrada la baja en la Bitácora).`,
+        btnDelete: "Eliminar",
+        toastSynced: "Inventario actualizado",
+        toastChkSaved: (n, d) => `Checklist ${n} actualizado${d ? " (" + d + ")" : ""}`,
+        toastUnitSaved: (n) => `Unidad ${n} guardada en Google Sheets`,
+        toastUnitDeleted: (n) => `Unidad ${n} eliminada de Google Sheets`,
+        toastExcelOk: (n) => `${n} unidades actualizadas correctamente`,
+        toastRepExcelOk: "Reporte Excel (.xlsx) descargado",
+        netSwitchTitle: "Interruptor Online / Offline",
+        netSwitchDesc: "Apágalo en zonas con poca señal para trabajar rápido sin esperas ni errores. Se guarda en cola y se sube al volver a encenderlo.",
+        btnTestSignal: "Probar señal",
+        btnPullCloud: "↻ Traer cambios",
+        btnPushCloud: "↑ Subir mis datos",
+        tipos: { "TC (Caja Seca)": "TC (Caja Seca)", "Serie B": "Serie B", "GNR": "GNR", "Plataforma": "Plataforma" },
+        estados: { "Disponible": "Disponible", "Cargada": "Cargada", "Dañada": "Dañada", "Taller": "Taller", "Fuera de Patio": "Fuera de Patio" },
+        patios: { "Patio 1": "Patio 1", "Patio 2": "Patio 2", "Patio Corteva": "Patio Corteva", "Taller": "Taller", "Tránsito / Externo": "Tránsito / Externo" },
+        chips: { "Puertas / Herrajes": "Puertas / Herrajes", "Techo / Filtración": "Techo / Filtración", "Piso / Zoclo / Estructura": "Piso / Zoclo", "Golpe Exterior": "Golpe Exterior", "Llantas / Patines / Frenos": "Llantas / Patines", "Luces / Eléctrico": "Luces / Eléctrico" },
+        damageTags: { "Puertas / Herrajes": "Puertas / Herrajes", "Techo / Filtración": "Techo / Filtración", "Piso / Zoclo / Estructura": "Piso / Zoclo / Estructura", "Golpe Exterior": "Golpe Exterior", "Llantas / Patines / Frenos": "Llantas / Patines / Frenos", "Luces / Eléctrico": "Luces / Eléctrico" }
+      },
+      en: {
+        appTitle: "Yard Control — Trailers & Units",
+        loginDesc: "Sign in with your assigned credentials to view or manage yard inventory.",
+        lblLoginUser: "Username",
+        phLoginUser: "e.g. monitoreo",
+        lblLoginPass: "Password",
+        btnLogin: "Sign In",
+        btnLoginChecking: "Verifying credentials...",
+        sessionExpired: "Your session has expired. Please sign in again.",
+        loginAboutLink: "ⓘ About · Unofficial test system",
+        mobileMenu: "☰ Menu",
+        roleReadonly: "READ ONLY",
+        connConnecting: "Connecting to Google Sheets...",
+        connOnlinePill: "Connected",
+        connOfflinePill: "Offline",
+        connSyncing: "Syncing...",
+        connSaving: "Saving...",
+        connError: "Connection error",
+        offlineActionBlocked: "No internet connection. Reconnect to save changes.",
+        offlineBannerEmpty: "Offline mode: you can keep working. Changes will be saved on this phone.",
+        offlineBannerPending: (n) => `Offline mode: ${n} pending change${n === 1 ? "" : "s"} saved on this phone.`,
+        onlineBannerPending: (n) => `Back online: ${n} pending change${n === 1 ? "" : "s"} ready to upload.`,
+        btnViewPending: "Control / Pending",
+        btnTransferNow: "Upload now",
+        btnSyncPending: (n) => `Sync (${n})`,
+        connFlushing: "Uploading...",
+        connPendingPill: (n) => `${n} pend.`,
+        offlineReplaceBlocked: "Bulk Excel import requires an active internet connection.",
+        toastQueuedChecklist: (n, d) => `Checklist ${n} saved locally${d ? " (" + d + ")" : ""}. Will upload when online.`,
+        toastQueuedUnit: (n) => `Unit ${n} saved locally. Will upload when online.`,
+        toastQueuedDelete: (n) => `Deletion of ${n} queued offline. Will apply when online.`,
+        toastQueueFlushed: (n) => `${n} change${n === 1 ? "" : "s"} uploaded to Google Sheets`,
+        toastQueuePartial: (ok, rem) => `Uploaded ${ok}; ${rem} remaining in queue.`,
+        toastQueueEmpty: "No pending changes to upload.",
+        pendingModalTitle: "Connection & pending changes",
+        pendingEmpty: "All changes are synced with Google Sheets.",
+        pendingCountLabel: (n) => `${n} pending`,
+        pendingBadge: "Pend.",
+        pendingBadgeTitle: "Saved locally, waiting to sync to Google Sheets",
+        pendingColTime: "Time",
+        pendingColUnit: "Unit #",
+        pendingColAction: "Action",
+        pendingColDetail: "Detail",
+        btnDiscardOp: "Discard",
+        discardOpTitle: "Discard pending change",
+        discardOpMsg: (num) => `Remove the queued change for ${num}? Server state will be restored on the next sync.`,
+        logoutPendingTitle: "Unsynced changes",
+        logoutPendingMsg: (n) => `You have ${n} change${n === 1 ? "" : "s"} stored only on this phone. Logging out will discard them.`,
+        btnLogoutAnyway: "Log out anyway",
+        actChecklist: "Checklist",
+        actUpsert: "Save / Edit",
+        actDelete: "Delete",
+        localHistTag: "Offline",
+        flushingSub: (cur, tot) => `Uploading change ${cur} of ${tot}...`,
+        localQuotaWarn: "Local storage is full. Reconnect to sync soon.",
+        pendingServerErr: "Server error",
+        offlineSub: (t, n) => `Offline · Cache: ${t || "—"} · ${n} units`,
+        syncedSub: (t, n) => `Synced: ${t} · ${n} units`,
+        updatedSub: (t, n) => `Updated: ${t} · ${n} units`,
+        btnChecklistReport: "Checklist Reports",
+        btnChecklistQuick: "Report",
+        btnInstallApp: "Install App",
+        btnImportExcel: "Import Excel (.xlsx)",
+        btnExportCSV: "Export CSV",
+        btnSync: "Sync",
+        btnAbout: "ⓘ About",
+        btnLogout: "Log Out",
+        kpiAll: "Total Inventory",
+        kpiSeries: (tc, sb, gnr) => `TC: ${tc} · Series B: ${sb} · GNR: ${gnr}`,
+        kpiDisp: "Available (Empty)",
+        kpiSubDisp: "Ready for dispatch",
+        kpiCarg: "Loaded",
+        kpiSubCarg: "Corteva / Corning / Customers",
+        kpiDan: "Damaged",
+        kpiSubDan: "Require repair",
+        kpiTal: "In Shop",
+        kpiSubTal: "Under maintenance",
+        kpiOut: "Out of Yard",
+        kpiVenc: (v) => `Expired: ${v}`,
+        formTitleNew: "Add / Update Unit",
+        formTitleEdit: (num) => `Editing Unit: ${num}`,
+        btnResetForm: "Clear",
+        lblNumero: "Unit / Trailer Number *",
+        phNumero: "e.g. TC152635, B992270, GNR308",
+        existAlert: (est, pat) => `Existing unit (${est} · ${pat}). Record will be updated.`,
+        lblTipo: "Unit Type",
+        lblEstado: "Operational Status",
+        lblPatio: "Yard / Location",
+        lblVigencia: "Inspection / Expiration",
+        phVigencia: "e.g. 2026-12-31 or EXPIRED",
+        lblIngreso: "Check-In Date (Auto)",
+        lblSalida: "Check-Out Date (Auto)",
+        lblChecklist: "Physical Checklist",
+        lblDE: "Double Stack (DE)",
+        lblDanos: "Damage Categories",
+        lblObs: "Notes / Customer / Seal / Cargo",
+        phObs: "e.g. CUSTOMER: CORNING | SEAL: K96292 | RAM",
+        lblResp: "Operator / Responsible",
+        btnSubmitNew: "Save Record",
+        btnSubmitEdit: "Update Unit",
+        tableMainTitle: "Active Yard Inventory",
+        countLabel: (f, t) => `${f} of ${t} units`,
+        phSearch: "Search unit, customer, seal, damage...",
+        optAllEstados: "All statuses",
+        optOnlyDE: "Double Stack Only",
+        optAllPatios: "All yards",
+        optAllTipos: "All types",
+        optAllSem: "All inspection statuses",
+        optSemRed: "Red Light (Expired)",
+        optSemYellow: "Yellow Light (Expiring soon)",
+        optSemGreen: "Green Light (Valid)",
+        optAllChk: "All Checklists",
+        optChkPend: "Pending Today (Red)",
+        optChkHoy: "Verified Today (Green)",
+        thEconomico: "Unit #",
+        thTipoPatio: "Type / Yard",
+        thEstado: "Status",
+        thFechas: "Dates (In / Out)",
+        thVigencia: "Inspection",
+        thChecklist: "Checklist",
+        thDetalle: "Details / Damages / Cargo",
+        thAcciones: "Actions",
+        noResults: "No results found for the selected filters.",
+        btnHoy: "Today",
+        titleHoy: (d) => `Mark checked today (${d})`,
+        btnEditar: "Edit",
+        semNoInfo: "No info",
+        semExpired: (v) => `Expired (${v})`,
+        semExpiring: (d) => `Expiring (${d}d)`,
+        semValid: (v) => `Valid (${v})`,
+        repModalTitle: "Daily Checklist Reports",
+        repKpiTotalLbl: "Total Units",
+        repKpiTotalSub: "By filters",
+        repKpiOkLbl: "Verified",
+        repKpiPendLbl: "Pending",
+        repKpiNeverLbl: "No Record",
+        repKpiNeverSub: "Never checked",
+        repProgLabel: (d) => `Checklist Compliance (${d})`,
+        repTabStatus: "Status by Unit",
+        repTabHistory: "Check History",
+        lblRepDate: "Audit date",
+        lblRepPatio: "Yard",
+        lblRepEstado: "Status",
+        lblRepChkStatus: "Checklist Status",
+        lblRepSearch: "Search",
+        phRepSearch: "Unit, operator...",
+        optRepAll: "All",
+        optRepAllF: "All",
+        optRepVer: "Verified",
+        optRepPend: "Pending",
+        optRepNever: "No Record",
+        rthEco: "Unit #",
+        rthTipPat: "Type / Yard",
+        rthEst: "Status",
+        rthUltChk: "Last Checklist",
+        rthChkStat: "Result",
+        rthDays: "Age",
+        rthResp: "Operator",
+        rthObs: "Notes",
+        rthAct: "Action",
+        repStatusOk: "Verified",
+        repStatusPend: "Pending",
+        repStatusNever: "No record",
+        repAgeToday: "Today",
+        repAgeOneDay: "1 day ago",
+        repAgeDays: (d) => `${d} days ago`,
+        repAgeFuture: (d) => `In ${d} days`,
+        repHistNote: "This log collects checklist entries stored inside each unit's internal history (last 25 movements per trailer).",
+        lblRepFrom: "From",
+        lblRepTo: "To",
+        lblRepHistSearch: "Search",
+        phRepHistSearch: "Unit, operator, details...",
+        hthFecha: "Date / Time",
+        hthEco: "Unit #",
+        hthPatio: "Yard / Status",
+        hthDetalle: "Detail",
+        hthResp: "Operator",
+        repNoStatusRows: "No units match the selected filters.",
+        repNoHistRows: "No checklist entries found in the selected date range.",
+        repFooterRows: (n, kind) => `${n} ${kind}`,
+        repKindUnits: "units",
+        repKindRecords: "records",
+        repBtnExcel: "Excel (.xlsx)",
+        repBtnCSV: "CSV",
+        repBtnPrint: "Print / PDF",
+        repPrintTitle: "Daily Checklist Report — Yard Control",
+        repGeneratedAt: "Generated",
+        repAuditDate: "Audit date",
+        repRange: "Range",
+        aboutModalTitle: "About — System Information",
+        aboutSysName: "Yard Control — Trailers & Units (v3)",
+        aboutEnvBadge: "Unofficial test system",
+        aboutDescText: "This is an unofficial test system. Displayed data is for evaluation purposes only and does not constitute official records.",
+        btnClose: "Close",
+        excelModalTitle: "Import / Replace from Excel (.xlsx)",
+        lblExcelFile: "Select inventory file",
+        lblExcelMode: "Update mode in Google Sheets",
+        optExcelReplace: "Replace full inventory (deletes previous records and keeps only this file)",
+        optExcelMerge: "Merge / Update (keeps previous units not included in file)",
+        excelPreviewEmpty: "Select an Excel file to preview detected units.",
+        excelNoValid: "No valid units were detected in the selected sheet.",
+        excelPreviewSummary: (n, sh, c, d, disp, t, o) => `<strong>${n} unique units ready</strong> (sheet: <code>${escHtml(sh)}</code>)<br/>Loaded: <b>${c}</b> · Damaged: <b>${d}</b> · Available: <b>${disp}</b> · In Shop: <b>${t}</b> · Out: <b>${o}</b>`,
+        btnCancel: "Cancel",
+        btnUploadExcel: "Upload to Google Sheets",
+        btnUploadingExcel: "Uploading...",
+        qrTitle: (n) => `QR Code — ${n}`,
+        btnPrintQR: "Print Label",
+        histTitle: (n) => `History — ${n}`,
+        histEmpty: "No recorded movements.",
+        delTitle: (n) => `Delete unit ${n}`,
+        delMsg: (n) => `Are you sure you want to remove unit ${n} from active inventory? (Removal will be logged in the Audit Log).`,
+        btnDelete: "Delete",
+        toastSynced: "Inventory refreshed",
+        toastChkSaved: (n, d) => `Checklist ${n} updated${d ? " (" + d + ")" : ""}`,
+        toastUnitSaved: (n) => `Unit ${n} saved to Google Sheets`,
+        toastUnitDeleted: (n) => `Unit ${n} removed from Google Sheets`,
+        toastExcelOk: (n) => `${n} units updated successfully`,
+        toastRepExcelOk: "Excel report (.xlsx) downloaded",
+        netSwitchTitle: "Online / Offline Switch",
+        netSwitchDesc: "Turn it off in weak-signal areas to work fast without waits or errors. Changes queue up and upload when you turn it back on.",
+        btnTestSignal: "Test signal",
+        btnPullCloud: "↻ Pull changes",
+        btnPushCloud: "↑ Upload my data",
+        tipos: { "TC (Caja Seca)": "TC (Dry Van)", "Serie B": "Series B", "GNR": "GNR", "Plataforma": "Flatbed" },
+        estados: { "Disponible": "Available", "Cargada": "Loaded", "Dañada": "Damaged", "Taller": "In Shop", "Fuera de Patio": "Out of Yard" },
+        patios: { "Patio 1": "Yard 1", "Patio 2": "Yard 2", "Patio Corteva": "Corteva Yard", "Taller": "Shop", "Tránsito / Externo": "In Transit / External" },
+        chips: { "Puertas / Herrajes": "Doors / Hardware", "Techo / Filtración": "Roof / Leak", "Piso / Zoclo / Estructura": "Floor / Scuff Liner", "Golpe Exterior": "Exterior Dent", "Llantas / Patines / Frenos": "Tires / Landing Gear", "Luces / Eléctrico": "Lights / Electrical" },
+        damageTags: { "Puertas / Herrajes": "Doors / Hardware", "Techo / Filtración": "Roof / Leak", "Piso / Zoclo / Estructura": "Floor / Scuff Liner", "Golpe Exterior": "Exterior Dent", "Llantas / Patines / Frenos": "Tires / Landing Gear", "Luces / Eléctrico": "Lights / Electrical" }
+      }
+    };
+
+    function t() { return I18N[currentLang] || I18N.es; }
+    function trTipo(val) { return t().tipos[val] || val || ""; }
+    function trEstado(val) { const norm = val === "En Taller" ? "Taller" : val; return t().estados[norm] || norm || ""; }
+    function trPatio(val) { return t().patios[val] || val || ""; }
+    function trDamageTag(val) { return t().damageTags[val] || val || ""; }
+
+    function setLanguage(lang) {
+      currentLang = (lang === "en") ? "en" : "es";
+      saveLang(currentLang);
+      document.documentElement.lang = currentLang;
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      const L = t();
+      const isES = currentLang === "es";
+      ["btnLangES", "btnLangLoginES"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("active", isES); });
+      ["btnLangEN", "btnLangLoginEN"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("active", !isES); });
+
+      document.getElementById("loginHeading").textContent = L.appTitle;
+      document.getElementById("loginDesc").textContent = L.loginDesc;
+      document.getElementById("lblLoginUser").textContent = L.lblLoginUser;
+      document.getElementById("loginUser").placeholder = L.phLoginUser;
+      document.getElementById("lblLoginPass").textContent = L.lblLoginPass;
+      document.getElementById("btnLogin").textContent = L.btnLogin;
+      document.getElementById("loginAboutLink").textContent = L.loginAboutLink;
+
+      document.getElementById("appMainTitle").textContent = L.appTitle;
+      document.getElementById("mobileMenuLabel").textContent = L.mobileMenu;
+      const roleBadge = document.getElementById("userRoleBadge");
+      if (roleBadge && !isAdmin()) roleBadge.textContent = L.roleReadonly;
+
+      document.getElementById("lblBtnChecklistReport").textContent = L.btnChecklistReport;
+      document.getElementById("lblBtnChecklistQuick").textContent = L.btnChecklistQuick;
+      document.getElementById("btnInstallApp").textContent = L.btnInstallApp;
+      document.getElementById("btnImportExcel").textContent = L.btnImportExcel;
+      document.getElementById("btnExportCSV").textContent = L.btnExportCSV;
+      document.getElementById("btnSync").textContent = L.btnSync;
+      document.getElementById("btnAbout").textContent = L.btnAbout;
+      document.getElementById("btnLogout").textContent = L.btnLogout;
+
+      document.getElementById("netSwitchTitle").textContent = L.netSwitchTitle;
+      document.getElementById("netSwitchDesc").textContent = L.netSwitchDesc;
+      document.getElementById("btnTestSignal").textContent = L.btnTestSignal;
+      document.getElementById("btnPullCloud").textContent = L.btnPullCloud;
+      document.getElementById("btnPushCloud").textContent = L.btnPushCloud;
+      updateManualOfflineUI();
+      refreshSyncSubtitle();
+
+      if (document.getElementById("pendingQueueModal").classList.contains("open")) renderPendingQueueModal();
+
+      document.getElementById("kpiLblAll").textContent = L.kpiAll;
+      document.getElementById("kpiLblDisp").textContent = L.kpiDisp;
+      document.getElementById("kpiSubDisp").textContent = L.kpiSubDisp;
+      document.getElementById("kpiLblCarg").textContent = L.kpiCarg;
+      document.getElementById("kpiSubCarg").textContent = L.kpiSubCarg;
+      document.getElementById("kpiLblDan").textContent = L.kpiDan;
+      document.getElementById("kpiSubDan").textContent = L.kpiSubDan;
+      document.getElementById("kpiLblTal").textContent = L.kpiTal;
+      document.getElementById("kpiSubTal").textContent = L.kpiSubTal;
+      document.getElementById("kpiLblOut").textContent = L.kpiOut;
+
+      document.getElementById("btnResetForm").textContent = L.btnResetForm;
+      document.getElementById("lblNumero").textContent = L.lblNumero;
+      document.getElementById("fNumero").placeholder = L.phNumero;
+      document.getElementById("lblTipo").textContent = L.lblTipo;
+      document.getElementById("lblEstado").textContent = L.lblEstado;
+      document.getElementById("lblPatio").textContent = L.lblPatio;
+      document.getElementById("lblVigencia").textContent = L.lblVigencia;
+      document.getElementById("fVigencia").placeholder = L.phVigencia;
+      document.getElementById("lblIngreso").textContent = L.lblIngreso;
+      document.getElementById("lblSalida").textContent = L.lblSalida;
+      document.getElementById("lblChecklist").textContent = L.lblChecklist;
+      document.getElementById("lblDE").textContent = L.lblDE;
+      document.getElementById("lblDanos").textContent = L.lblDanos;
+      document.getElementById("lblObs").textContent = L.lblObs;
+      document.getElementById("fObs").placeholder = L.phObs;
+      document.getElementById("lblResp").textContent = L.lblResp;
+
+      Array.from(document.getElementById("fTipo").options).forEach(o => { o.textContent = trTipo(o.value); });
+      Array.from(document.getElementById("fEstado").options).forEach(o => { o.textContent = trEstado(o.value); });
+      Array.from(document.getElementById("fPatio").options).forEach(o => { o.textContent = trPatio(o.value); });
+      document.querySelectorAll("#damageChips .chip").forEach(chip => { const tag = chip.dataset.tag; if (L.chips[tag]) chip.textContent = L.chips[tag]; });
+      onNumeroInput();
+
+      document.getElementById("tableMainTitle").textContent = L.tableMainTitle;
+      document.getElementById("qSearch").placeholder = L.phSearch;
+      Array.from(document.getElementById("qEstado").options).forEach(o => { o.textContent = o.value === "ALL" ? L.optAllEstados : (o.value === "DE" ? L.optOnlyDE : trEstado(o.value)); });
+      Array.from(document.getElementById("qPatio").options).forEach(o => { o.textContent = o.value === "ALL" ? L.optAllPatios : trPatio(o.value); });
+      Array.from(document.getElementById("qTipo").options).forEach(o => { o.textContent = o.value === "ALL" ? L.optAllTipos : trTipo(o.value); });
+      Array.from(document.getElementById("qSemaforo").options).forEach(o => {
+        if (o.value === "ALL") o.textContent = L.optAllSem;
+        else if (o.value === "RED") o.textContent = L.optSemRed;
+        else if (o.value === "YELLOW") o.textContent = L.optSemYellow;
+        else if (o.value === "GREEN") o.textContent = L.optSemGreen;
+      });
+      Array.from(document.getElementById("qChecklist").options).forEach(o => {
+        if (o.value === "ALL") o.textContent = L.optAllChk;
+        else if (o.value === "PENDIENTE") o.textContent = L.optChkPend;
+        else if (o.value === "HOY") o.textContent = L.optChkHoy;
+      });
+
+      document.getElementById("thEconomico").textContent = L.thEconomico;
+      document.getElementById("thTipoPatio").textContent = L.thTipoPatio;
+      document.getElementById("thEstado").textContent = L.thEstado;
+      document.getElementById("thFechas").textContent = L.thFechas;
+      document.getElementById("thVigencia").textContent = L.thVigencia;
+      document.getElementById("thChecklist").textContent = L.thChecklist;
+      document.getElementById("thDetalle").textContent = L.thDetalle;
+      document.getElementById("thAcciones").textContent = L.thAcciones;
+
+      document.getElementById("repModalTitle").textContent = L.repModalTitle;
+      document.getElementById("repKpiTotalLbl").textContent = L.repKpiTotalLbl;
+      document.getElementById("repKpiTotalSub").textContent = L.repKpiTotalSub;
+      document.getElementById("repKpiOkLbl").textContent = L.repKpiOkLbl;
+      document.getElementById("repKpiPendLbl").textContent = L.repKpiPendLbl;
+      document.getElementById("repKpiNeverLbl").textContent = L.repKpiNeverLbl;
+      document.getElementById("repKpiNeverSub").textContent = L.repKpiNeverSub;
+      document.getElementById("repTabStatus").textContent = L.repTabStatus;
+      document.getElementById("repTabHistory").textContent = L.repTabHistory;
+      document.getElementById("lblRepDate").textContent = L.lblRepDate;
+      document.getElementById("lblRepPatio").textContent = L.lblRepPatio;
+      document.getElementById("lblRepEstado").textContent = L.lblRepEstado;
+      document.getElementById("lblRepChkStatus").textContent = L.lblRepChkStatus;
+      document.getElementById("lblRepSearch").textContent = L.lblRepSearch;
+      document.getElementById("repSearch").placeholder = L.phRepSearch;
+
+      Array.from(document.getElementById("repPatio").options).forEach(o => { o.textContent = o.value === "ALL" ? L.optRepAll : trPatio(o.value); });
+      Array.from(document.getElementById("repEstado").options).forEach(o => { o.textContent = o.value === "ALL" ? L.optRepAll : trEstado(o.value); });
+      Array.from(document.getElementById("repChkStatus").options).forEach(o => {
+        if (o.value === "ALL") o.textContent = L.optRepAllF;
+        else if (o.value === "VERIFICADA") o.textContent = L.optRepVer;
+        else if (o.value === "PENDIENTE") o.textContent = L.optRepPend;
+        else if (o.value === "NUNCA") o.textContent = L.optRepNever;
+      });
+
+      document.getElementById("rthEco").textContent = L.rthEco;
+      document.getElementById("rthTipPat").textContent = L.rthTipPat;
+      document.getElementById("rthEst").textContent = L.rthEst;
+      document.getElementById("rthUltChk").textContent = L.rthUltChk;
+      document.getElementById("rthChkStat").textContent = L.rthChkStat;
+      document.getElementById("rthDays").textContent = L.rthDays;
+      document.getElementById("rthResp").textContent = L.rthResp;
+      document.getElementById("rthObs").textContent = L.rthObs;
+      document.getElementById("rthAct").textContent = L.rthAct;
+
+      document.getElementById("repHistNote").textContent = L.repHistNote;
+      document.getElementById("lblRepFrom").textContent = L.lblRepFrom;
+      document.getElementById("lblRepTo").textContent = L.lblRepTo;
+      document.getElementById("lblRepHistSearch").textContent = L.lblRepHistSearch;
+      document.getElementById("repHistSearch").placeholder = L.phRepHistSearch;
+
+      document.getElementById("hthFecha").textContent = L.hthFecha;
+      document.getElementById("hthEco").textContent = L.hthEco;
+      document.getElementById("hthPatio").textContent = L.hthPatio;
+      document.getElementById("hthDetalle").textContent = L.hthDetalle;
+      document.getElementById("hthResp").textContent = L.hthResp;
+
+      document.getElementById("btnRepExcel").textContent = L.repBtnExcel;
+      document.getElementById("btnRepCSV").textContent = L.repBtnCSV;
+      document.getElementById("btnRepPrint").textContent = L.repBtnPrint;
+      document.getElementById("btnCloseRep").textContent = L.btnClose;
+
+      document.getElementById("aboutModalTitle").textContent = L.aboutModalTitle;
+      document.getElementById("aboutSysName").textContent = L.aboutSysName;
+      document.getElementById("aboutEnvBadge").textContent = L.aboutEnvBadge;
+      document.getElementById("aboutDescText").textContent = L.aboutDescText;
+      document.getElementById("btnCloseAbout").textContent = L.btnClose;
+
+      document.getElementById("excelModalTitle").textContent = L.excelModalTitle;
+      document.getElementById("lblExcelFile").textContent = L.lblExcelFile;
+      document.getElementById("lblExcelMode").textContent = L.lblExcelMode;
+      Array.from(document.getElementById("excelMode").options).forEach(o => {
+        if (o.value === "replace_all") o.textContent = L.optExcelReplace;
+        else if (o.value === "bulk_upsert") o.textContent = L.optExcelMerge;
+      });
+      if (parsedExcelItems.length === 0) document.getElementById("excelPreviewBox").textContent = L.excelPreviewEmpty;
+      document.getElementById("btnCancelExcel").textContent = L.btnCancel;
+      document.getElementById("btnUploadExcel").textContent = L.btnUploadExcel;
+
+      document.getElementById("btnCloseQR").textContent = L.btnClose;
+      document.getElementById("btnPrintQR").textContent = L.btnPrintQR;
+      document.getElementById("btnCloseHist").textContent = L.btnClose;
+      document.getElementById("btnConfirmCancel").textContent = L.btnCancel;
+
+      if (cajas.length > 0 || document.getElementById("appShell").style.display !== "none") renderAll();
+      if (document.getElementById("checklistReportModal").classList.contains("open")) renderChecklistReport();
+    }
+
+    function openAboutModal() { openModal("aboutModal"); }
+    function toggleMobileMenu() { document.getElementById("topActionsMenu").classList.toggle("open"); }
+    function closeMobileMenu() { document.getElementById("topActionsMenu").classList.remove("open"); }
+    function isAdmin() { return Boolean(currentAuth && currentAuth.sesion && currentAuth.sesion.rol === "ADMIN"); }
+
+    function getLocalTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function shiftDateStr(dateStr, deltaDays) {
+      const parts = dateStr.split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function getChecklistColorClass(checklistDateStr) {
+      return (checklistDateStr && checklistDateStr === getLocalTodayStr()) ? "chk-green" : "chk-red";
+    }
+    function getLocalTimestampStr() {
+      const d = new Date();
+      return `${getLocalTodayStr()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try { return await fetch(url, { ...options, signal: controller.signal }); }
+      finally { clearTimeout(timer); }
+    }
+
+    function isNetworkFailure(err) {
+      if (!navigator.onLine) return true;
+      if (!err) return false;
+      const name = String(err.name || "");
+      const msg = String(err.message || "").toLowerCase();
+      return name === "AbortError" || name === "TypeError" || msg.includes("failed to fetch") || msg.includes("network") || msg.includes("timeout") || msg.includes("load failed");
+    }
+
+    function getPendingUnitSet() { return new Set(offlineQueue.map(op => op.numero).filter(Boolean)); }
+    function formatOpActionLabel(action) {
+      const L = t();
+      if (action === "update_checklist") return L.actChecklist;
+      if (action === "upsert") return L.actUpsert;
+      if (action === "delete") return L.actDelete;
+      return action;
+    }
+    function formatOpDetail(op) {
+      const p = op.payload || {};
+      if (op.action === "update_checklist") return p.checklist ? `Checklist: ${p.checklist}` : "Checklist: —";
+      if (op.action === "upsert" && p.item) return `${trEstado(p.item.estado)} · ${trPatio(p.item.patio)}${p.item.checklist ? " · Chk: " + p.item.checklist : ""}`;
+      if (op.action === "delete") return t().actDelete;
+      return "";
+    }
+
+    function enqueueOfflineOp(payload) {
+      const { token, ...cleanPayload } = payload || {};
+      const numero = String(cleanPayload.numero || (cleanPayload.item && cleanPayload.item.numero) || "").trim().toUpperCase();
+      const op = {
+        id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        createdAt: new Date().toISOString(),
+        localTime: getLocalTimestampStr(),
+        usuario: (currentAuth && currentAuth.sesion && currentAuth.sesion.nombre) || "",
+        action: cleanPayload.action,
+        numero,
+        payload: cleanPayload,
+        lastError: ""
+      };
+      let lastIdx = -1;
+      for (let i = offlineQueue.length - 1; i >= 0; i--) { if (offlineQueue[i].numero === numero) { lastIdx = i; break; } }
+      if (lastIdx >= 0 && offlineQueue[lastIdx].action === op.action && (op.action === "update_checklist" || op.action === "upsert")) offlineQueue[lastIdx] = op;
+      else offlineQueue.push(op);
+      saveOfflineQueue(offlineQueue);
+      return op;
+    }
+
+    function applyOpToLocalCajas(op, list) {
+      if (!Array.isArray(list)) return list;
+      const num = op.numero;
+      const tag = t().localHistTag;
+      if (op.action === "update_checklist") {
+        const target = list.find(c => c.numero === num);
+        if (target) {
+          const next = String(op.payload.checklist || "").trim();
+          target.checklist = next;
+          target.responsable = op.usuario || target.responsable || "";
+          target.ultimaActualizacion = op.localTime;
+          const hist = Array.isArray(target.historial) ? target.historial : [];
+          hist.push({ fecha: op.localTime, accion: "CHECKLIST", responsable: op.usuario || "", detalle: next ? `${next} [${tag}]` : `Limpiado [${tag}]` });
+          target.historial = hist.slice(-25);
+        }
+      } else if (op.action === "upsert") {
+        const item = op.payload.item || {};
+        const idx = list.findIndex(c => c.numero === num);
+        if (idx >= 0) {
+          const prev = list[idx];
+          const hist = Array.isArray(prev.historial) ? [...prev.historial] : [];
+          hist.push({ fecha: op.localTime, accion: "EDICION", responsable: op.usuario || "", detalle: `${item.estado || prev.estado} · ${item.patio || prev.patio} [${tag}]` });
+          list[idx] = { ...prev, ...item, numero: num, responsable: op.usuario || prev.responsable || "", ultimaActualizacion: op.localTime, historial: hist.slice(-25) };
+        } else {
+          list.unshift({ ...item, numero: num, responsable: op.usuario || "", ultimaActualizacion: op.localTime, historial: [{ fecha: op.localTime, accion: "ALTA", responsable: op.usuario || "", detalle: `${item.estado || "Disponible"} · ${item.patio || "Patio 1"} [${tag}]` }] });
+        }
+      } else if (op.action === "delete") {
+        const idx = list.findIndex(c => c.numero === num);
+        if (idx >= 0) list.splice(idx, 1);
+      }
+      return list;
+    }
+
+    function reapplyPendingQueue(baseItems) {
+      const cloned = (baseItems || []).map(item => ({
+        ...item,
+        danos: Array.isArray(item.danos) ? [...item.danos] : [],
+        historial: Array.isArray(item.historial) ? [...item.historial] : []
+      }));
+      offlineQueue.forEach(op => applyOpToLocalCajas(op, cloned));
+      return cloned;
+    }
+
+    function openPendingQueueModal() {
+      renderPendingQueueModal();
+      openModal("pendingQueueModal");
+    }
+
+    function renderPendingQueueModal() {
+      const L = t();
+      document.getElementById("pendingModalTitle").textContent = L.pendingModalTitle;
+      document.getElementById("pendingModalCount").textContent = L.pendingCountLabel(offlineQueue.length);
+      updateManualOfflineUI();
+      const flushBtn = document.getElementById("btnFlushPending");
+      if (flushBtn) {
+        flushBtn.textContent = L.btnTransferNow;
+        flushBtn.disabled = offlineQueue.length === 0 || !isEffectivelyOnline() || isFlushingQueue;
+      }
+      document.getElementById("btnClosePending").textContent = L.btnClose;
+
+      const body = document.getElementById("pendingModalBody");
+      if (offlineQueue.length === 0) {
+        body.innerHTML = `<p style="color:var(--muted);text-align:center;padding:18px 8px;">${escHtml(L.pendingEmpty)}</p>`;
+        return;
+      }
+
+      body.innerHTML = `<div class="rep-table-wrap"><table>
+        <thead><tr>
+          <th>${escHtml(L.pendingColTime)}</th>
+          <th>${escHtml(L.pendingColUnit)}</th>
+          <th>${escHtml(L.pendingColAction)}</th>
+          <th>${escHtml(L.pendingColDetail)}</th>
+          <th></th>
+        </tr></thead>
+        <tbody>
+          ${offlineQueue.map(op => `<tr>
+            <td class="col-nowrap" style="font-size:0.75rem;">${escHtml(op.localTime || "")}</td>
+            <td class="col-nowrap"><strong>${escHtml(op.numero || "—")}</strong></td>
+            <td class="col-nowrap"><span class="badge b-warn">${escHtml(formatOpActionLabel(op.action))}</span></td>
+            <td style="font-size:0.76rem;">
+              <div>${escHtml(formatOpDetail(op))}</div>
+              ${op.lastError ? `<div class="pending-err">${escHtml(L.pendingServerErr)}: ${escHtml(op.lastError)}</div>` : ""}
+            </td>
+            <td class="col-nowrap"><button type="button" class="btn btn-danger-soft btn-sm" onclick="discardPendingOp('${escAttr(op.id)}')">${escHtml(L.btnDiscardOp)}</button></td>
+          </tr>`).join("")}
+        </tbody>
+      </table></div>`;
+    }
+
+    async function discardPendingOp(id) {
+      const op = offlineQueue.find(x => x.id === id);
+      if (!op) return;
+      const L = t();
+      const ok = await customConfirm(L.discardOpTitle, L.discardOpMsg(op.numero), L.btnDiscardOp, true);
+      if (!ok) return;
+      offlineQueue = offlineQueue.filter(x => x.id !== id);
+      saveOfflineQueue(offlineQueue);
+      refreshSyncSubtitle();
+      renderPendingQueueModal();
+      renderAll();
+      if (offlineQueue.length === 0 && isEffectivelyOnline()) syncFromCloud(false);
+    }
+
+    async function flushOfflineQueue(manual = false) {
+      if (!currentAuth || !currentAuth.token) return { sent: 0, remaining: offlineQueue.length };
+      if (offlineQueue.length === 0) { if (manual) showToast(t().toastQueueEmpty, "ok"); return { sent: 0, remaining: 0 }; }
+      if (!isAdmin()) return { sent: 0, remaining: offlineQueue.length };
+      if (!isEffectivelyOnline()) {
+        lastSyncMode = "offline";
+        updateConnUI("offline");
+        if (manual) showToast(t().offlineBannerPending(offlineQueue.length), "warn");
+        return { sent: 0, remaining: offlineQueue.length };
+      }
+      if (isFlushingQueue) return { sent: 0, remaining: offlineQueue.length };
+
+      isFlushingQueue = true;
+      lastSyncMode = "flushing";
+      updateConnUI("syncing");
+      updateManualOfflineUI();
+
+      let sentCount = 0;
+      let latestItems = null;
+      let latestConfig = null;
+      let latestTime = "";
+      let networkStopped = false;
+      const totalInitial = offlineQueue.length;
+      const kept = [];
+
+      for (let i = 0; i < offlineQueue.length; i++) {
+        const op = offlineQueue[i];
+        document.getElementById("syncSubtitle").textContent = t().flushingSub(i + 1, totalInitial);
+        try {
+          const resp = await fetchWithTimeout(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ ...op.payload, token: currentAuth.token })
+          });
+          const data = await resp.json();
+          if (data.authError) {
+            kept.push(...offlineQueue.slice(i));
+            offlineQueue = kept;
+            saveOfflineQueue(offlineQueue);
+            isFlushingQueue = false;
+            logout(true);
+            return { sent: sentCount, remaining: offlineQueue.length, authError: true };
+          }
+          if (!data.ok) { kept.push({ ...op, lastError: data.error || "Server rejected" }); continue; }
+          sentCount++;
+          if (Array.isArray(data.items)) latestItems = data.items;
+          if (data.config) latestConfig = data.config;
+          if (data.serverTime) latestTime = data.serverTime;
+        } catch (err) {
+          if (isNetworkFailure(err)) { kept.push(...offlineQueue.slice(i)); networkStopped = true; break; }
+          kept.push({ ...op, lastError: err.message || "Error" });
+        }
+      }
+
+      offlineQueue = kept;
+      saveOfflineQueue(offlineQueue);
+      if (latestItems) cajas = offlineQueue.length > 0 ? reapplyPendingQueue(latestItems) : latestItems;
+      if (latestConfig) appConfig = { ...appConfig, ...latestConfig };
+      if (latestTime) lastServerTime = latestTime;
+      saveOfflineCache(cajas, appConfig, lastServerTime);
+
+      isFlushingQueue = false;
+      if (offlineQueue.length === 0) {
+        lastSyncMode = "updated";
+        updateConnUI("online");
+        if (sentCount > 0) showToast(t().toastQueueFlushed(sentCount), "ok");
+      } else {
+        lastSyncMode = (!isEffectivelyOnline() || networkStopped) ? "offline" : "pending";
+        updateConnUI("offline");
+        if (manual || sentCount > 0) showToast(t().toastQueuePartial(sentCount, offlineQueue.length), "warn");
+      }
+
+      renderAll();
+      updateManualOfflineUI();
+      if (document.getElementById("checklistReportModal").classList.contains("open")) renderChecklistReport();
+      if (document.getElementById("pendingQueueModal").classList.contains("open")) renderPendingQueueModal();
+      return { sent: sentCount, remaining: offlineQueue.length };
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      if (!navigator.onLine) {
+        const errBox = document.getElementById("loginError");
+        errBox.textContent = t().offlineActionBlocked;
+        errBox.classList.add("show");
+        return;
+      }
+      const usuario = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+      const errBox = document.getElementById("loginError");
+      const btn = document.getElementById("btnLogin");
+
+      errBox.classList.remove("show");
+      btn.disabled = true;
+      btn.textContent = t().btnLoginChecking;
+
+      try {
+        const resp = await fetchWithTimeout(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "login", usuario: usuario, password: password })
+        });
+        const data = await resp.json();
+        if (!data.ok) throw new Error(data.error || "No se pudo iniciar sesión.");
+
+        currentAuth = { token: data.token, sesion: data.sesion };
+        safeSetSession(currentAuth);
+        cajas = Array.isArray(data.items) ? data.items : [];
+        if (data.config) appConfig = { ...appConfig, ...data.config };
+        if (offlineQueue.length > 0 && data.sesion && data.sesion.rol === "ADMIN") cajas = reapplyPendingQueue(cajas);
+        saveOfflineCache(cajas, appConfig, data.serverTime || "");
+        applySessionUI(data.serverTime);
+        document.getElementById("loginPass").value = "";
+        if (offlineQueue.length > 0 && isAdmin() && isEffectivelyOnline()) flushOfflineQueue(false);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.add("show");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t().btnLogin;
+      }
+    }
+
+    function applySessionUI(serverTime) {
+      if (!currentAuth || !currentAuth.sesion) return;
+      const { nombre, rol } = currentAuth.sesion;
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("appShell").style.display = "block";
+      closeMobileMenu();
+
+      document.getElementById("userDisplayName").textContent = nombre;
+      const badge = document.getElementById("userRoleBadge");
+      if (rol === "ADMIN") {
+        document.body.classList.remove("role-readonly");
+        badge.textContent = "ADMIN";
+        badge.className = "role-tag admin";
+        document.getElementById("fResp").value = nombre;
+      } else {
+        document.body.classList.add("role-readonly");
+        badge.textContent = t().roleReadonly;
+        badge.className = "role-tag readonly";
+      }
+
+      lastServerTime = serverTime || lastServerTime || "";
+      lastSyncMode = !isEffectivelyOnline() ? "offline" : (offlineQueue.length > 0 ? "pending" : "synced");
+      updateConnUI((!isEffectivelyOnline() || offlineQueue.length > 0) ? "offline" : "online");
+      resetForm();
+      applyTranslations();
+    }
+
+    async function logout(expired = false) {
+      if (!expired && offlineQueue.length > 0) {
+        const L = t();
+        const ok = await customConfirm(L.logoutPendingTitle, L.logoutPendingMsg(offlineQueue.length), L.btnLogoutAnyway, true);
+        if (!ok) return;
+      }
+      currentAuth = null;
+      cajas = [];
+      lastServerTime = "";
+      if (!expired) offlineQueue = [];
+      safeClearSession(expired);
+      closeMobileMenu();
+      closeModal("checklistReportModal");
+      closeModal("pendingQueueModal");
+      document.body.classList.remove("role-readonly");
+      document.getElementById("appShell").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+      const errBox = document.getElementById("loginError");
+      if (expired) { errBox.textContent = t().sessionExpired; errBox.classList.add("show"); }
+      else errBox.classList.remove("show");
+    }
+
+    function refreshSyncSubtitle() {
+      const L = t();
+      const subEl = document.getElementById("syncSubtitle");
+      const connEl = document.getElementById("connText");
+      const offBan = document.getElementById("offlineBanner");
+      const syncBtn = document.getElementById("btnSync");
+      if (!subEl || !connEl) return;
+
+      const pending = offlineQueue.length;
+      const effOnline = isEffectivelyOnline();
+
+      if (syncBtn) {
+        syncBtn.textContent = pending > 0 ? L.btnSyncPending(pending) : L.btnSync;
+        syncBtn.classList.toggle("btn-sync-pending", pending > 0);
+      }
+
+      if (offBan) {
+        if (!effOnline) {
+          offBan.className = "offline-banner show";
+          const msg = pending > 0 ? L.offlineBannerPending(pending) : L.offlineBannerEmpty;
+          offBan.innerHTML = `<span>${escHtml(msg)}</span><button type="button" onclick="openPendingQueueModal()">${escHtml(L.btnViewPending)}</button>`;
+        } else if (pending > 0) {
+          offBan.className = "offline-banner show online-pending";
+          offBan.innerHTML = `<span>${escHtml(L.onlineBannerPending(pending))}</span>` +
+            `<button type="button" onclick="flushOfflineQueue(true)">${escHtml(L.btnTransferNow)}</button>` +
+            `<button type="button" onclick="openPendingQueueModal()">${escHtml(L.btnViewPending)}</button>`;
+        } else {
+          offBan.className = "offline-banner";
+          offBan.innerHTML = "";
+        }
+      }
+
+      if (lastSyncMode === "flushing") connEl.textContent = L.connFlushing;
+      else if (!effOnline || lastSyncMode === "offline") {
+        connEl.textContent = pending > 0 ? L.connPendingPill(pending) : L.connOfflinePill;
+        subEl.textContent = L.offlineSub(lastServerTime, cajas.length);
+      } else if (pending > 0) {
+        connEl.textContent = L.connPendingPill(pending);
+        subEl.textContent = L.onlineBannerPending(pending);
+      } else if (lastSyncMode === "connecting") {
+        connEl.textContent = L.connOnlinePill;
+        subEl.textContent = L.connConnecting;
+      } else if (lastSyncMode === "syncing") connEl.textContent = L.connSyncing;
+      else if (lastSyncMode === "saving") connEl.textContent = L.connSaving;
+      else if (lastSyncMode === "synced") {
+        connEl.textContent = L.connOnlinePill;
+        subEl.textContent = L.syncedSub(lastServerTime, cajas.length);
+      } else if (lastSyncMode === "updated") {
+        connEl.textContent = L.connOnlinePill;
+        subEl.textContent = L.updatedSub(lastServerTime, cajas.length);
+      } else if (lastSyncMode === "error") {
+        connEl.textContent = L.connError;
+        subEl.textContent = lastSyncErr;
+      }
+    }
+
+    function updateConnUI(dotStatus) {
+      document.getElementById("connDot").className = "dot " + dotStatus;
+      const mobDot = document.getElementById("connDotMobile");
+      if (mobDot) mobDot.className = "dot " + dotStatus;
+      refreshSyncSubtitle();
+    }
+
+    async function syncFromCloud(manual = false) {
+      if (!currentAuth || !currentAuth.token) return;
+      if (!isEffectivelyOnline()) {
+        lastSyncMode = "offline";
+        updateConnUI("offline");
+        if (manual) showToast(offlineQueue.length > 0 ? t().offlineBannerPending(offlineQueue.length) : t().offlineBannerEmpty, "warn");
+        return;
+      }
+      if (offlineQueue.length > 0) {
+        const res = await flushOfflineQueue(manual);
+        if (res.remaining > 0 || res.sent > 0 || res.authError) return;
+      }
+      lastSyncMode = "syncing";
+      updateConnUI("syncing");
+      try {
+        const sep = GOOGLE_SCRIPT_URL.includes("?") ? "&" : "?";
+        const resp = await fetchWithTimeout(`${GOOGLE_SCRIPT_URL}${sep}token=${encodeURIComponent(currentAuth.token)}&t=${Date.now()}`, { method: "GET", redirect: "follow" });
+        const data = await resp.json();
+        if (data.authError) { logout(true); return; }
+        if (!data.ok) throw new Error(data.error || "Server error");
+
+        cajas = Array.isArray(data.items) ? data.items : [];
+        if (offlineQueue.length > 0) cajas = reapplyPendingQueue(cajas);
+        if (data.config) appConfig = { ...appConfig, ...data.config };
+        lastServerTime = data.serverTime || "";
+        saveOfflineCache(cajas, appConfig, lastServerTime);
+        lastSyncMode = offlineQueue.length > 0 ? "pending" : "synced";
+        updateConnUI(offlineQueue.length > 0 ? "offline" : "online");
+        renderAll();
+        if (document.getElementById("checklistReportModal").classList.contains("open")) renderChecklistReport();
+        if (document.getElementById("pendingQueueModal").classList.contains("open")) renderPendingQueueModal();
+        if (manual) showToast(t().toastSynced, "ok");
+      } catch (err) {
+        lastSyncMode = isNetworkFailure(err) ? "offline" : "error";
+        lastSyncErr = err.message;
+        updateConnUI(isNetworkFailure(err) ? "offline" : "error");
+        if (manual) showToast("Error: " + err.message, "err");
+      }
+    }
+
+    async function postToCloud(payload, opts = {}) {
+      if (!isAdmin()) throw new Error("Read-only mode.");
+      const queueable = opts.queueable !== false && ["update_checklist", "upsert", "delete"].includes(payload.action);
+
+      const queueLocally = () => {
+        const op = enqueueOfflineOp(payload);
+        applyOpToLocalCajas(op, cajas);
+        saveOfflineCache(cajas, appConfig, lastServerTime);
+        lastSyncMode = isEffectivelyOnline() ? "pending" : "offline";
+        updateConnUI("offline");
+        return { ok: true, queued: true, op };
+      };
+
+      if (!isEffectivelyOnline()) {
+        if (queueable) return queueLocally();
+        throw new Error(t().offlineReplaceBlocked);
+      }
+
+      if (queueable && offlineQueue.length > 0) {
+        const res = queueLocally();
+        if (!isFlushingQueue) flushOfflineQueue(false);
+        return res;
+      }
+
+      lastSyncMode = "saving";
+      updateConnUI("syncing");
+      try {
+        const resp = await fetchWithTimeout(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ ...payload, token: currentAuth.token })
+        });
+        const data = await resp.json();
+        if (data.authError) { logout(true); throw new Error(t().sessionExpired); }
+        if (!data.ok) throw new Error(data.error || "Error");
+
+        cajas = Array.isArray(data.items) ? data.items : cajas;
+        if (data.config) appConfig = { ...appConfig, ...data.config };
+        lastServerTime = data.serverTime || "";
+        if (offlineQueue.length > 0) { cajas = reapplyPendingQueue(cajas); lastSyncMode = "pending"; }
+        else lastSyncMode = "updated";
+        saveOfflineCache(cajas, appConfig, lastServerTime);
+        updateConnUI(offlineQueue.length > 0 ? "offline" : "online");
+        return data;
+      } catch (err) {
+        if (queueable && isNetworkFailure(err)) return queueLocally();
+        lastSyncMode = isEffectivelyOnline() ? (offlineQueue.length > 0 ? "pending" : "error") : "offline";
+        lastSyncErr = err.message;
+        updateConnUI(isEffectivelyOnline() ? "error" : "offline");
+        throw err;
+      }
+    }
+
+    async function onChecklistChange(numero, newDate, inputEl) {
+      if (!isAdmin()) return;
+      const cleanDate = String(newDate || "").trim();
+      if (inputEl) inputEl.className = "chk-date " + getChecklistColorClass(cleanDate);
+      try {
+        const res = await postToCloud({ action: "update_checklist", numero: numero, checklist: cleanDate });
+        renderAll();
+        if (document.getElementById("checklistReportModal").classList.contains("open")) renderChecklistReport();
+        showToast(res && res.queued ? t().toastQueuedChecklist(numero, cleanDate) : t().toastChkSaved(numero, cleanDate), res && res.queued ? "warn" : "ok");
+      } catch (err) {
+        showToast("Error: " + err.message, "err");
+        renderTable();
+      }
+    }
+
+    function setChecklistToday(numero) {
+      if (!isAdmin()) return;
+      const today = getLocalTodayStr();
+      const inputEl = document.getElementById("chk-" + numero);
+      if (inputEl) inputEl.value = today;
+      onChecklistChange(numero, today, inputEl);
+    }
+
+    function extractIsoDateFromText(raw, pickLast = false) {
+      const s = String(raw || "").trim();
+      const isoMatches = s.match(/\d{4}-\d{2}-\d{2}/g);
+      if (isoMatches && isoMatches.length > 0) return pickLast ? isoMatches[isoMatches.length - 1] : isoMatches[0];
+      const dmyMatches = [...s.matchAll(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/g)];
+      if (dmyMatches.length > 0) {
+        const m = pickLast ? dmyMatches[dmyMatches.length - 1] : dmyMatches[0];
+        return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+      }
+      return "";
+    }
+    function isChecklistAction(h) { return String((h && h.accion) || "").toUpperCase().includes("CHECKLIST"); }
+    function getUnitChecklistEntries(c) { return (Array.isArray(c.historial) ? c.historial : []).filter(isChecklistAction); }
+    function getLastChecklistOperator(c) {
+      const entries = getUnitChecklistEntries(c);
+      return entries.length > 0 ? (entries[entries.length - 1].responsable || "") : (c.responsable || "");
+    }
+    function wasUnitVerifiedOnDate(c, auditDate) {
+      if (!auditDate) return false;
+      if (String(c.checklist || "").trim() === auditDate) return true;
+      const entries = getUnitChecklistEntries(c);
+      for (let i = 0; i < entries.length; i++) {
+        const e = entries[i];
+        const detStr = String(e.detalle || "");
+        const detLower = detStr.toLowerCase();
+        const isCleared = ["borr", "elimin", "vací", "vaci", "clear", "remov"].some(k => detLower.includes(k));
+        const detIso = extractIsoDateFromText(detStr, true);
+        const fIso = extractIsoDateFromText(e.fecha, false);
+        if (!isCleared && (detIso === auditDate || (!detIso && fIso === auditDate))) return true;
+      }
+      return false;
+    }
+    function getChecklistAgeLabel(lastDateStr, auditDateStr) {
+      const L = t();
+      if (!lastDateStr) return "—";
+      const d1 = lastDateStr.split("-").map(Number);
+      const d2 = auditDateStr.split("-").map(Number);
+      if (d1.length !== 3 || d2.length !== 3) return lastDateStr;
+      const diff = Math.round((new Date(d2[0], d2[1] - 1, d2[2]) - new Date(d1[0], d1[1] - 1, d1[2])) / 86400000);
+      if (diff === 0) return L.repAgeToday;
+      if (diff === 1) return L.repAgeOneDay;
+      if (diff > 1) return L.repAgeDays(diff);
+      return L.repAgeFuture(Math.abs(diff));
+    }
+
+    function openChecklistReportModal() {
+      const today = getLocalTodayStr();
+      if (!document.getElementById("repDate").value) document.getElementById("repDate").value = today;
+      if (!document.getElementById("repFrom").value) document.getElementById("repFrom").value = shiftDateStr(today, -30);
+      if (!document.getElementById("repTo").value) document.getElementById("repTo").value = today;
+      renderChecklistReport();
+      openModal("checklistReportModal");
+    }
+
+    function switchReportTab(tab) {
+      currentReportTab = tab === "history" ? "history" : "status";
+      document.getElementById("repTabStatus").classList.toggle("active", currentReportTab === "status");
+      document.getElementById("repTabHistory").classList.toggle("active", currentReportTab === "history");
+      document.getElementById("repPanelStatus").style.display = currentReportTab === "status" ? "block" : "none";
+      document.getElementById("repPanelHistory").style.display = currentReportTab === "history" ? "block" : "none";
+      renderChecklistReport();
+    }
+
+    function getChecklistStatusDataset() {
+      const auditDate = document.getElementById("repDate").value || getLocalTodayStr();
+      const patioF = document.getElementById("repPatio").value;
+      const estF = document.getElementById("repEstado").value;
+      const chkF = document.getElementById("repChkStatus").value;
+      const q = document.getElementById("repSearch").value.trim().toUpperCase();
+
+      const base = cajas.filter(c => {
+        const estadoNorm = c.estado === "En Taller" ? "Taller" : (c.estado || "");
+        if (patioF !== "ALL" && c.patio !== patioF) return false;
+        if (estF !== "ALL" && estadoNorm !== estF) return false;
+        if (q) {
+          const hay = [c.numero, c.patio, estadoNorm, c.observaciones, c.checklist, getLastChecklistOperator(c)].join(" ").toUpperCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).map(c => {
+        const estadoNorm = c.estado === "En Taller" ? "Taller" : (c.estado || "");
+        const lastDate = String(c.checklist || "").trim();
+        const verified = wasUnitVerifiedOnDate(c, auditDate);
+        return {
+          raw: c, numero: c.numero, tipo: c.tipo || "", patio: c.patio || "", estado: estadoNorm,
+          checklist: lastDate, verified, statusCode: verified ? "VERIFICADA" : (!lastDate ? "NUNCA" : "PENDIENTE"),
+          ageLabel: getChecklistAgeLabel(lastDate, auditDate), responsable: getLastChecklistOperator(c), observaciones: c.observaciones || ""
+        };
+      });
+
+      const rows = base.filter(r => {
+        if (chkF === "VERIFICADA") return r.verified;
+        if (chkF === "PENDIENTE") return !r.verified;
+        if (chkF === "NUNCA") return !r.checklist;
+        return true;
+      });
+      return { auditDate, base, rows };
+    }
+
+    function getChecklistHistoryDataset() {
+      const from = document.getElementById("repFrom").value || "";
+      const to = document.getElementById("repTo").value || "";
+      const q = document.getElementById("repHistSearch").value.trim().toUpperCase();
+      const events = [];
+      const seenKeys = new Set();
+
+      cajas.forEach(c => {
+        const estadoNorm = c.estado === "En Taller" ? "Taller" : (c.estado || "");
+        getUnitChecklistEntries(c).forEach(h => {
+          const fechaRaw = String(h.fecha || "").trim();
+          const dateKey = extractIsoDateFromText(h.detalle, true) || extractIsoDateFromText(fechaRaw, false);
+          seenKeys.add(`${c.numero}|${dateKey}`);
+          events.push({ fecha: fechaRaw || dateKey, sortDate: fechaRaw || dateKey, filterDate: extractIsoDateFromText(fechaRaw) || dateKey, numero: c.numero, patio: c.patio || "", estado: estadoNorm, detalle: String(h.detalle || "").trim(), responsable: String(h.responsable || "").trim() });
+        });
+        const curDate = String(c.checklist || "").trim();
+        if (curDate && !seenKeys.has(`${c.numero}|${curDate}`)) {
+          events.push({ fecha: curDate, sortDate: curDate, filterDate: curDate, numero: c.numero, patio: c.patio || "", estado: estadoNorm, detalle: currentLang === "en" ? `Current checklist date: ${curDate}` : `Fecha actual de checklist: ${curDate}`, responsable: String(c.responsable || "").trim() });
+        }
+      });
+
+      const filtered = events.filter(ev => {
+        if (from && ev.filterDate && ev.filterDate < from) return false;
+        if (to && ev.filterDate && ev.filterDate > to) return false;
+        if (q && ![ev.numero, ev.patio, ev.estado, ev.detalle, ev.responsable, ev.fecha].join(" ").toUpperCase().includes(q)) return false;
+        return true;
+      });
+      filtered.sort((a, b) => String(b.sortDate).localeCompare(String(a.sortDate)));
+      return { from, to, rows: filtered };
+    }
+
+    function renderChecklistReport() {
+      const L = t();
+      const { auditDate, base, rows } = getChecklistStatusDataset();
+      const total = base.length;
+      const okCount = base.filter(r => r.verified).length;
+      const pendCount = total - okCount;
+      const neverCount = base.filter(r => !r.checklist).length;
+      const okPct = total > 0 ? Math.round((okCount / total) * 100) : 0;
+
+      document.getElementById("repKpiTotal").textContent = total;
+      document.getElementById("repKpiOk").textContent = okCount;
+      document.getElementById("repKpiOkPct").textContent = `${okPct}%`;
+      document.getElementById("repKpiPend").textContent = pendCount;
+      document.getElementById("repKpiPendPct").textContent = `${total > 0 ? 100 - okPct : 0}%`;
+      document.getElementById("repKpiNever").textContent = neverCount;
+      document.getElementById("repProgLabel").textContent = L.repProgLabel(auditDate);
+      document.getElementById("repProgText").textContent = `${okCount} / ${total} (${okPct}%)`;
+      document.getElementById("repProgFill").style.width = `${okPct}%`;
+
+      const admin = isAdmin();
+      const today = getLocalTodayStr();
+      const statusTbody = document.getElementById("repStatusTbody");
+      statusTbody.innerHTML = rows.length === 0
+        ? `<tr><td colspan="${admin ? 9 : 8}" style="text-align:center;padding:22px;color:var(--muted);">${L.repNoStatusRows}</td></tr>`
+        : rows.map(r => {
+          const pillCls = r.verified ? "sem-green" : (!r.checklist ? "sem-gray" : "sem-red");
+          const pillTxt = r.verified ? L.repStatusOk : (!r.checklist ? L.repStatusNever : L.repStatusPend);
+          const markBtn = admin ? `<td class="col-nowrap">${r.checklist === today ? '<span style="color:var(--ok);font-weight:800;">✓</span>' : `<button type="button" class="btn-chk-hoy" title="${escHtml(L.titleHoy(today))}" onclick="markChecklistFromReport('${escAttr(r.numero)}')">${L.btnHoy}</button>`}</td>` : "";
+          return `<tr>
+            <td class="col-nowrap"><strong>${escHtml(r.numero)}</strong></td>
+            <td class="col-nowrap"><span class="badge b-serie">${escHtml(trTipo(r.tipo))}</span><div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">${escHtml(trPatio(r.patio))}</div></td>
+            <td class="col-nowrap">${escHtml(trEstado(r.estado))}</td>
+            <td class="col-nowrap"><b>${escHtml(r.checklist || "—")}</b></td>
+            <td class="col-nowrap"><span class="sem-pill ${pillCls}">${escHtml(pillTxt)}</span></td>
+            <td class="col-nowrap" style="font-size:0.76rem;color:var(--muted);">${escHtml(r.ageLabel)}</td>
+            <td class="col-nowrap" style="font-size:0.76rem;">${escHtml(r.responsable || "—")}</td>
+            <td style="min-width:190px;font-size:0.76rem;color:#334155;">${escHtml(r.observaciones)}</td>
+            ${markBtn}
+          </tr>`;
+        }).join("");
+
+      const histData = getChecklistHistoryDataset();
+      const histTbody = document.getElementById("repHistTbody");
+      histTbody.innerHTML = histData.rows.length === 0
+        ? `<tr><td colspan="5" style="text-align:center;padding:22px;color:var(--muted);">${L.repNoHistRows}</td></tr>`
+        : histData.rows.map(ev => `<tr>
+          <td class="col-nowrap" style="font-weight:700;">${escHtml(ev.fecha)}</td>
+          <td class="col-nowrap"><strong>${escHtml(ev.numero)}</strong></td>
+          <td class="col-nowrap">${escHtml(trPatio(ev.patio))} · <span style="color:var(--muted);">${escHtml(trEstado(ev.estado))}</span></td>
+          <td style="min-width:220px;">${escHtml(ev.detalle)}</td>
+          <td class="col-nowrap" style="font-size:0.76rem;">${escHtml(ev.responsable || "—")}</td>
+        </tr>`).join("");
+
+      document.getElementById("repFooterCount").textContent = currentReportTab === "status"
+        ? L.repFooterRows(rows.length, L.repKindUnits)
+        : L.repFooterRows(histData.rows.length, L.repKindRecords);
+    }
+
+    function markChecklistFromReport(numero) { if (isAdmin()) setChecklistToday(numero); }
+
+    function exportChecklistXLSX() {
+      const L = t();
+      if (typeof XLSX === "undefined") { exportChecklistCSV(); return; }
+      const { auditDate, base, rows } = getChecklistStatusDataset();
+      const histData = getChecklistHistoryDataset();
+      const total = base.length;
+      const okCount = base.filter(r => r.verified).length;
+      const pct = total > 0 ? Math.round((okCount / total) * 100) : 0;
+      const wb = XLSX.utils.book_new();
+      const wsSum = XLSX.utils.aoa_to_sheet([[L.repPrintTitle],[L.repAuditDate, auditDate],[L.repGeneratedAt, new Date().toLocaleString(currentLang === "es" ? "es-MX" : "en-US")],[],[L.repKpiTotalLbl, total],[L.repKpiOkLbl, okCount],[L.repKpiPendLbl, total - okCount],[L.repKpiNeverLbl, base.filter(r => !r.checklist).length],["% " + L.repKpiOkLbl, pct + "%"]]);
+      wsSum["!cols"] = [{ wch: 28 }, { wch: 24 }];
+      XLSX.utils.book_append_sheet(wb, wsSum, currentLang === "en" ? "Summary" : "Resumen");
+      const wsStatus = XLSX.utils.aoa_to_sheet([[L.rthEco, L.thTipoPatio, L.rthEst, L.rthUltChk, L.rthChkStat, L.rthDays, L.rthResp, L.rthObs], ...rows.map(r => [r.numero, `${trTipo(r.tipo)} / ${trPatio(r.patio)}`, trEstado(r.estado), r.checklist || "", r.verified ? L.repStatusOk : (!r.checklist ? L.repStatusNever : L.repStatusPend), r.ageLabel, r.responsable || "", r.observaciones || ""])]);
+      wsStatus["!cols"] = [{ wch: 15 }, { wch: 26 }, { wch: 16 }, { wch: 15 }, { wch: 14 }, { wch: 15 }, { wch: 20 }, { wch: 42 }];
+      XLSX.utils.book_append_sheet(wb, wsStatus, currentLang === "en" ? "Checklist_Status" : "Estatus_Checklist");
+      const wsHist = XLSX.utils.aoa_to_sheet([[L.hthFecha, L.hthEco, L.rthTipPat, L.rthEst, L.hthDetalle, L.hthResp], ...histData.rows.map(ev => [ev.fecha, ev.numero, trPatio(ev.patio), trEstado(ev.estado), ev.detalle, ev.responsable])]);
+      wsHist["!cols"] = [{ wch: 20 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 42 }, { wch: 20 }];
+      XLSX.utils.book_append_sheet(wb, wsHist, currentLang === "en" ? "Check_History" : "Historial_Revisiones");
+      XLSX.writeFile(wb, `Reporte_Checklist_CP3_${auditDate}.xlsx`);
+      showToast(L.toastRepExcelOk, "ok");
+    }
+
+    function exportChecklistCSV() {
+      const L = t();
+      let headers, rows, filename;
+      if (currentReportTab === "status") {
+        const data = getChecklistStatusDataset();
+        headers = [L.rthEco, L.lblTipo, L.lblPatio, L.rthEst, L.rthUltChk, L.rthChkStat, L.rthDays, L.rthResp, L.rthObs];
+        rows = data.rows.map(r => [r.numero, trTipo(r.tipo), trPatio(r.patio), trEstado(r.estado), r.checklist || "", r.verified ? L.repStatusOk : (!r.checklist ? L.repStatusNever : L.repStatusPend), r.ageLabel, r.responsable || "", r.observaciones || ""]);
+        filename = `Checklist_Estatus_${data.auditDate}.csv`;
+      } else {
+        const data = getChecklistHistoryDataset();
+        headers = [L.hthFecha, L.hthEco, L.lblPatio, L.rthEst, L.hthDetalle, L.hthResp];
+        rows = data.rows.map(ev => [ev.fecha, ev.numero, trPatio(ev.patio), trEstado(ev.estado), ev.detalle, ev.responsable]);
+        filename = `Checklist_Historial_${data.from || "inicio"}_${data.to || getLocalTodayStr()}.csv`;
+      }
+      const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = filename;
+      a.click();
+    }
+
+    function printChecklistReport() {
+      const L = t();
+      const nowStr = new Date().toLocaleString(currentLang === "es" ? "es-MX" : "en-US");
+      const statusData = getChecklistStatusDataset();
+      const histData = getChecklistHistoryDataset();
+      const total = statusData.base.length;
+      const okCount = statusData.base.filter(r => r.verified).length;
+      const pendCount = total - okCount;
+      const neverCount = statusData.base.filter(r => !r.checklist).length;
+      const pct = total > 0 ? Math.round((okCount / total) * 100) : 0;
+
+      let tableHtml = "", metaLine = "";
+      if (currentReportTab === "status") {
+        metaLine = `${escHtml(L.repAuditDate)}: <b>${escHtml(statusData.auditDate)}</b> · ${escHtml(L.repGeneratedAt)}: <b>${escHtml(nowStr)}</b>`;
+        tableHtml = `<table><thead><tr><th>${escHtml(L.rthEco)}</th><th>${escHtml(L.rthTipPat)}</th><th>${escHtml(L.rthEst)}</th><th>${escHtml(L.rthUltChk)}</th><th>${escHtml(L.rthChkStat)}</th><th>${escHtml(L.rthDays)}</th><th>${escHtml(L.rthResp)}</th><th>${escHtml(L.rthObs)}</th></tr></thead><tbody>${statusData.rows.map(r => `<tr><td><b>${escHtml(r.numero)}</b></td><td>${escHtml(trTipo(r.tipo))} / ${escHtml(trPatio(r.patio))}</td><td>${escHtml(trEstado(r.estado))}</td><td>${escHtml(r.checklist || "—")}</td><td><span class="st ${r.verified ? "ok" : (!r.checklist ? "gray" : "red")}">${escHtml(r.verified ? L.repStatusOk : (!r.checklist ? L.repStatusNever : L.repStatusPend))}</span></td><td>${escHtml(r.ageLabel)}</td><td>${escHtml(r.responsable || "—")}</td><td>${escHtml(r.observaciones || "")}</td></tr>`).join("")}</tbody></table>`;
+      } else {
+        metaLine = `${escHtml(L.repRange)}: <b>${escHtml(histData.from || "—")} → ${escHtml(histData.to || "—")}</b> · ${escHtml(L.repGeneratedAt)}: <b>${escHtml(nowStr)}</b>`;
+        tableHtml = `<table><thead><tr><th>${escHtml(L.hthFecha)}</th><th>${escHtml(L.hthEco)}</th><th>${escHtml(L.hthPatio)}</th><th>${escHtml(L.hthDetalle)}</th><th>${escHtml(L.hthResp)}</th></tr></thead><tbody>${histData.rows.map(ev => `<tr><td><b>${escHtml(ev.fecha)}</b></td><td><b>${escHtml(ev.numero)}</b></td><td>${escHtml(trPatio(ev.patio))} / ${escHtml(trEstado(ev.estado))}</td><td>${escHtml(ev.detalle)}</td><td>${escHtml(ev.responsable || "—")}</td></tr>`).join("")}</tbody></table>`;
+      }
+      const w = window.open("", "_blank", "width=1024,height=760");
+      if (!w) { showToast("Bloqueador de ventanas emergentes activo.", "warn"); return; }
+      w.document.write(`<!DOCTYPE html><html lang="${currentLang}"><head><meta charset="UTF-8"><title>${escHtml(L.repPrintTitle)}</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a;margin:18px}.hdr{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #b82329;padding-bottom:10px;margin-bottom:14px}.hdr img{height:38px}.hdr h1{font-size:18px;margin:0;color:#2b090b}.hdr p{font-size:12px;color:#475569;margin:3px 0 0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.k{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#f8fafc}.k .lbl{font-size:10px;text-transform:uppercase;color:#64748b;font-weight:700}.k .val{font-size:20px;font-weight:800}table{width:100%;border-collapse:collapse;font-size:11px}th{background:#2b090b;color:#fff;text-align:left;padding:6px 7px;font-size:10px;text-transform:uppercase}td{border-bottom:1px solid #e2e8f0;padding:6px 7px;vertical-align:top}tr:nth-child(even) td{background:#f8fafc}.st{display:inline-block;padding:2px 6px;border-radius:999px;font-weight:700;font-size:10px}.ok{background:#dcfce7;color:#15803d}.red{background:#fee2e2;color:#b91c1c}.gray{background:#f1f5f9;color:#475569}@media print{@page{size:landscape;margin:10mm}body{margin:0}}</style></head><body><div class="hdr"><div><h1>${escHtml(L.repPrintTitle)}</h1><p>${metaLine}</p></div><img src="${LOGO_DATA_URL}" alt="Trancasa" /></div><div class="kpis"><div class="k"><div class="lbl">${escHtml(L.repKpiTotalLbl)}</div><div class="val">${total}</div></div><div class="k"><div class="lbl">${escHtml(L.repKpiOkLbl)} (${pct}%)</div><div class="val" style="color:#15803d;">${okCount}</div></div><div class="k"><div class="lbl">${escHtml(L.repKpiPendLbl)}</div><div class="val" style="color:#b91c1c;">${pendCount}</div></div><div class="k"><div class="lbl">${escHtml(L.repKpiNeverLbl)}</div><div class="val" style="color:#475569;">${neverCount}</div></div></div>${tableHtml}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function inferTipo(num) {
+      const u = String(num || "").toUpperCase();
+      if (u.startsWith("TC")) return "TC (Caja Seca)";
+      if (u.startsWith("GNR")) return "GNR";
+      return "Serie B";
+    }
+    function classifyDamages(note) {
+      if (!note) return [];
+      const n = note.toUpperCase();
+      const tags = [];
+      if (["PUERTA", "ERRAJE", "HERRAJE", "HULE", "EMPAQUE", "BISAGRA"].some(k => n.includes(k))) tags.push("Puertas / Herrajes");
+      if (["TECHO", "FILTRACION"].some(k => n.includes(k))) tags.push("Techo / Filtración");
+      if (["PISO", "ZOCIO", "ZOCLO", "ZOQUETERA", "ENFRENTE"].some(k => n.includes(k))) tags.push("Piso / Zoclo / Estructura");
+      if (n.includes("GOLPE")) tags.push("Golpe Exterior");
+      if (["LLANTA", "PONCHADA", "PATINES", "CHANVER", "CHAMBER", "BALATA", "ABS", "BOLSA"].some(k => n.includes(k))) tags.push("Llantas / Patines / Frenos");
+      if (["LUCES", "FOCO", "CORTO"].some(k => n.includes(k))) tags.push("Luces / Eléctrico");
+      return tags;
+    }
+    function evalSemaforo(vigenciaStr) {
+      const L = t();
+      const v = String(vigenciaStr || "").trim().toUpperCase();
+      if (!v || v === "SIN INFO" || v === "N/A") return { code: "GRAY", label: L.semNoInfo, cls: "sem-gray" };
+      if (v.includes("VENCID")) return { code: "RED", label: currentLang === "en" ? vigenciaStr.replace(/VENCIDA/gi, "EXPIRED") : vigenciaStr, cls: "sem-red" };
+      const isoMatch = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (isoMatch) {
+        const exp = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const diffDays = Math.ceil((exp - today) / 86400000);
+        if (diffDays < 0) return { code: "RED", label: L.semExpired(vigenciaStr), cls: "sem-red" };
+        if (diffDays <= Number(appConfig.DIAS_AVISO_VIGENCIA || 7)) return { code: "YELLOW", label: L.semExpiring(diffDays), cls: "sem-yellow" };
+        return { code: "GREEN", label: L.semValid(vigenciaStr), cls: "sem-green" };
+      }
+      return { code: "GREEN", label: vigenciaStr, cls: "sem-green" };
+    }
+
+    function showToast(msg, type = "") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show " + type;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = "toast"; }, 3500);
+    }
+    function customConfirm(title, message, btnText = "Confirmar", isDanger = true) {
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMessage").textContent = message;
+        const okBtn = document.getElementById("confirmOkBtn");
+        okBtn.textContent = btnText;
+        okBtn.className = isDanger ? "btn btn-danger" : "btn btn-primary";
+        document.getElementById("confirmModal").classList.add("open");
+      });
+    }
+    function closeConfirm(result) {
+      document.getElementById("confirmModal").classList.remove("open");
+      if (confirmResolver) { confirmResolver(result); confirmResolver = null; }
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openExcelModal() {
+      if (!isAdmin()) return;
+      parsedExcelItems = [];
+      document.getElementById("excelFileInput").value = "";
+      document.getElementById("btnUploadExcel").disabled = true;
+      document.getElementById("excelPreviewBox").textContent = t().excelPreviewEmpty;
+      openModal("excelModal");
+    }
+    function normalizeDateVal(val) {
+      if (!val) return "";
+      if (val instanceof Date && !isNaN(val)) return val.toISOString().slice(0, 10);
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+      return "";
+    }
+    function parseExcelFile(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array", cellDates: true });
+        const sheetName = wb.SheetNames.includes("INVENTARIO PATIO") ? "INVENTARIO PATIO" : wb.SheetNames[0];
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: "" });
+        let headerIdx = rows.findIndex(r => r.some(c => { const u = String(c).toUpperCase().trim(); return u.includes("NO. DE CAJA") || u === "NUMERO" || u === "NÚMERO" || u === "ECONOMICO" || u === "ECONÓMICO"; }));
+        if (headerIdx < 0) headerIdx = 0;
+        const headers = rows[headerIdx].map(h => String(h || "").toUpperCase().trim());
+        const isStructuredSheet = headers.includes("NUMERO") && headers.includes("ESTADO");
+        const map = {};
+        for (let i = headerIdx + 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (isStructuredSheet) {
+            const rawNum = String(r[headers.indexOf("NUMERO")] || "").trim().toUpperCase();
+            if (!rawNum) continue;
+            const getCol = (name) => { const idx = headers.indexOf(name); return idx >= 0 ? String(r[idx] || "").trim() : ""; };
+            const estRaw = getCol("ESTADO");
+            let estado = "Disponible";
+            if (estRaw.toUpperCase().includes("CARGAD")) estado = "Cargada";
+            else if (estRaw.toUpperCase().includes("DAÑAD") || estRaw.toUpperCase().includes("DANAD")) estado = "Dañada";
+            else if (estRaw.toUpperCase().includes("TALLER")) estado = "Taller";
+            else if (estRaw.toUpperCase().includes("FUERA")) estado = "Fuera de Patio";
+            const obsStr = getCol("OBSERVACIONES"), danosStr = getCol("DANOS");
+            map[rawNum] = { numero: rawNum, tipo: getCol("TIPO") || inferTipo(rawNum), dobleEstiba: ["sí","si","true","1"].includes(getCol("DOBLE_ESTIBA").toLowerCase()), estado, patio: getCol("PATIO") || (estado === "Taller" ? "Taller" : "Patio 1"), danos: danosStr ? danosStr.split(",").map(x => x.trim()).filter(Boolean) : classifyDamages(obsStr), observaciones: obsStr, fechaIngreso: normalizeDateVal(r[headers.indexOf("FECHA_INGRESO")]) || getLocalTodayStr(), fechaSalida: normalizeDateVal(r[headers.indexOf("FECHA_SALIDA")]), vigencia: getCol("VIGENCIA"), qrValor: getCol("QR_VALOR") || rawNum, checklist: headers.includes("CHECKLIST") ? normalizeDateVal(r[headers.indexOf("CHECKLIST")]) : "" };
+            continue;
+          }
+          const rawNum = String(r[2] || r[0] || "").trim().toUpperCase();
+          if (!rawNum || rawNum === "NO. DE CAJA" || rawNum === "NUMERO" || rawNum.startsWith("TOTAL")) continue;
+          const fIng = normalizeDateVal(r[1]), patioRaw = String(r[5] || "").trim(), tipoRaw = String(r[6] || "").toUpperCase(), estRaw = String(r[7] || "").toUpperCase();
+          const danosObs = String(r[8] || "").trim(), coments = String(r[9] || "").trim(), cliente = String(r[10] || "").trim(), sello = String(r[11] || "").trim(), merc = String(r[12] || "").trim(), verif = String(r[13] || "").trim(), estVerif = String(r[14] || "").trim().toUpperCase();
+          let estado = "Disponible";
+          if (estRaw.includes("CARGADA")) estado = "Cargada";
+          else if (estRaw.includes("DAÑADA") || estRaw.includes("DANADA")) estado = "Dañada";
+          else if (estRaw.includes("TALLER")) estado = "Taller";
+          else if (estRaw.includes("FUERA")) estado = "Fuera de Patio";
+          let patio = "Patio 1";
+          if (estado === "Taller") patio = "Taller";
+          else if (patioRaw === "02" || patioRaw === "2" || patioRaw.toUpperCase().includes("PATIO 2")) patio = "Patio 2";
+          else if (patioRaw.toUpperCase().includes("CORTEVA")) patio = "Patio Corteva";
+          let tipo = inferTipo(rawNum); if (tipoRaw.includes("PLATAFORMA")) tipo = "Plataforma";
+          let vigencia = "";
+          if (estVerif === "VENCIDO") vigencia = verif && verif !== "SIN INFORMACION" ? `VENCIDA (${verif})` : "VENCIDA";
+          else if (verif === "SIN" && estVerif === "INFO") vigencia = "SIN INFO";
+          else if (verif) vigencia = verif;
+          const obsParts = [];
+          if (danosObs) obsParts.push(danosObs); if (coments) obsParts.push(coments); if (cliente) obsParts.push("CLIENTE: " + cliente); if (sello) obsParts.push("SELLO: " + sello); if (merc) obsParts.push("MERCANCIA: " + merc);
+          map[rawNum] = { numero: rawNum, tipo, dobleEstiba: tipoRaw.includes("DOBLE"), estado, patio, danos: classifyDamages(danosObs), observaciones: obsParts.join(" | "), fechaIngreso: fIng || getLocalTodayStr(), fechaSalida: "", vigencia, qrValor: rawNum, checklist: "" };
+        }
+        parsedExcelItems = Object.values(map);
+        const box = document.getElementById("excelPreviewBox");
+        if (parsedExcelItems.length === 0) { box.textContent = t().excelNoValid; document.getElementById("btnUploadExcel").disabled = true; }
+        else {
+          box.innerHTML = t().excelPreviewSummary(parsedExcelItems.length, sheetName, parsedExcelItems.filter(x => x.estado === "Cargada").length, parsedExcelItems.filter(x => x.estado === "Dañada").length, parsedExcelItems.filter(x => x.estado === "Disponible").length, parsedExcelItems.filter(x => x.estado === "Taller").length, parsedExcelItems.filter(x => x.estado === "Fuera de Patio").length);
+          document.getElementById("btnUploadExcel").disabled = false;
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+    async function uploadParsedExcel() {
+      if (!isAdmin() || parsedExcelItems.length === 0) return;
+      if (!isEffectivelyOnline()) { showToast(t().offlineReplaceBlocked, "warn"); return; }
+      const btn = document.getElementById("btnUploadExcel");
+      btn.disabled = true; btn.textContent = t().btnUploadingExcel;
+      try {
+        await postToCloud({ action: document.getElementById("excelMode").value, items: parsedExcelItems, note: `Actualización desde archivo Excel (${parsedExcelItems.length} unidades)` }, { queueable: false });
+        closeModal("excelModal"); renderAll(); showToast(t().toastExcelOk(parsedExcelItems.length), "ok");
+      } catch (err) { showToast("Error: " + err.message, "err"); }
+      finally { btn.disabled = false; btn.textContent = t().btnUploadExcel; }
+    }
+
+    function onNumeroInput() {
+      const L = t();
+      const val = document.getElementById("fNumero").value.trim().toUpperCase();
+      if (val) document.getElementById("fTipo").value = inferTipo(val);
+      const found = cajas.find(c => c.numero === val);
+      const alertBox = document.getElementById("existAlert");
+      if (found) {
+        alertBox.textContent = L.existAlert(trEstado(found.estado), trPatio(found.patio));
+        alertBox.classList.add("show");
+        document.getElementById("formTitle").textContent = L.formTitleEdit(found.numero);
+        document.getElementById("btnSubmit").textContent = L.btnSubmitEdit;
+      } else {
+        alertBox.classList.remove("show");
+        document.getElementById("formTitle").textContent = L.formTitleNew;
+        document.getElementById("btnSubmit").textContent = L.btnSubmitNew;
+      }
+    }
+    function onEstadoChange() {
+      const est = document.getElementById("fEstado").value;
+      const today = getLocalTodayStr();
+      if (est === "Taller") document.getElementById("fPatio").value = "Taller";
+      if (est === "Fuera de Patio") { document.getElementById("fPatio").value = "Tránsito / Externo"; if (!document.getElementById("fSalida").value) document.getElementById("fSalida").value = today; }
+      else if (!document.getElementById("fIngreso").value) document.getElementById("fIngreso").value = today;
+    }
+    function toggleChip(el) {
+      el.classList.toggle("selected");
+      if (document.querySelectorAll("#damageChips .chip.selected").length > 0 && document.getElementById("fEstado").value === "Disponible") document.getElementById("fEstado").value = "Dañada";
+    }
+    function resetForm() {
+      document.getElementById("fNumero").value = "";
+      document.getElementById("fTipo").value = "TC (Caja Seca)";
+      document.getElementById("fEstado").value = "Disponible";
+      document.getElementById("fPatio").value = "Patio 1";
+      document.getElementById("fVigencia").value = "";
+      document.getElementById("fIngreso").value = getLocalTodayStr();
+      document.getElementById("fSalida").value = "";
+      document.getElementById("fChecklist").value = "";
+      document.getElementById("fDE").checked = false;
+      document.getElementById("fObs").value = "";
+      if (currentAuth && currentAuth.sesion) document.getElementById("fResp").value = currentAuth.sesion.nombre;
+      document.querySelectorAll("#damageChips .chip").forEach(c => c.classList.remove("selected"));
+      document.getElementById("existAlert").classList.remove("show");
+      document.getElementById("formTitle").textContent = t().formTitleNew;
+      document.getElementById("btnSubmit").textContent = t().btnSubmitNew;
+    }
+    function editCaja(numero) {
+      if (!isAdmin()) return;
+      const item = cajas.find(c => c.numero === numero);
+      if (!item) return;
+      document.getElementById("fNumero").value = item.numero;
+      document.getElementById("fTipo").value = item.tipo || inferTipo(item.numero);
+      document.getElementById("fEstado").value = item.estado === "En Taller" ? "Taller" : (item.estado || "Disponible");
+      document.getElementById("fPatio").value = item.patio || "Patio 1";
+      document.getElementById("fVigencia").value = item.vigencia || "";
+      document.getElementById("fIngreso").value = item.fechaIngreso || "";
+      document.getElementById("fSalida").value = item.fechaSalida || "";
+      document.getElementById("fChecklist").value = item.checklist || "";
+      document.getElementById("fDE").checked = Boolean(item.dobleEstiba);
+      document.getElementById("fObs").value = item.observaciones || "";
+      const set = new Set(item.danos || []);
+      document.querySelectorAll("#damageChips .chip").forEach(c => c.classList.toggle("selected", set.has(c.dataset.tag)));
+      onNumeroInput();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+      const numero = document.getElementById("fNumero").value.trim().toUpperCase();
+      if (!numero) return;
+      const item = {
+        numero, tipo: document.getElementById("fTipo").value, dobleEstiba: document.getElementById("fDE").checked,
+        estado: document.getElementById("fEstado").value, patio: document.getElementById("fPatio").value,
+        danos: Array.from(document.querySelectorAll("#damageChips .chip.selected")).map(c => c.dataset.tag),
+        observaciones: document.getElementById("fObs").value.trim().toUpperCase(),
+        fechaIngreso: document.getElementById("fIngreso").value, fechaSalida: document.getElementById("fSalida").value,
+        vigencia: document.getElementById("fVigencia").value.trim(), qrValor: numero, checklist: document.getElementById("fChecklist").value
+      };
+      const btn = document.getElementById("btnSubmit");
+      btn.disabled = true;
+      try {
+        const res = await postToCloud({ action: "upsert", item });
+        showToast(res && res.queued ? t().toastQueuedUnit(numero) : t().toastUnitSaved(numero), res && res.queued ? "warn" : "ok");
+        resetForm(); renderAll();
+      } catch (err) { showToast("Error: " + err.message, "err"); }
+      finally { btn.disabled = false; }
+    }
+    async function deleteCaja(numero) {
+      if (!isAdmin()) return;
+      const L = t();
+      const ok = await customConfirm(L.delTitle(numero), L.delMsg(numero), L.btnDelete, true);
+      if (!ok) return;
+      try {
+        const res = await postToCloud({ action: "delete", numero });
+        showToast(res && res.queued ? t().toastQueuedDelete(numero) : L.toastUnitDeleted(numero), res && res.queued ? "warn" : "ok");
+        renderAll();
+      } catch (err) { showToast("Error: " + err.message, "err"); }
+    }
+
+    function openQR(numero) {
+      const item = cajas.find(c => c.numero === numero) || { numero };
+      document.getElementById("qrTitle").textContent = t().qrTitle(item.numero);
+      document.getElementById("qrSubtitle").textContent = item.qrValor || item.numero;
+      document.getElementById("qrMeta").textContent = `${trTipo(item.tipo)} · ${trEstado(item.estado)} · ${trPatio(item.patio)}`;
+      const container = document.getElementById("qrCanvas");
+      container.innerHTML = "";
+      if (typeof QRCode !== "undefined") new QRCode(container, { text: item.qrValor || item.numero, width: 200, height: 200 });
+      openModal("qrModal");
+    }
+    function printQR() {
+      const content = document.getElementById("qrModal").querySelector(".qr-box").innerHTML;
+      const w = window.open("", "_blank", "width=400,height=450");
+      w.document.write(`<html><body style="font-family:sans-serif;text-align:center;padding:24px;">${content}<script>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
+    function openHistory(numero) {
+      const item = cajas.find(c => c.numero === numero);
+      if (!item) return;
+      document.getElementById("histTitle").textContent = t().histTitle(item.numero);
+      const list = Array.isArray(item.historial) && item.historial.length ? [...item.historial].reverse() : [];
+      document.getElementById("histBody").innerHTML = list.length
+        ? list.map(h => `<div class="hist-item"><div class="hist-meta">${escHtml(h.fecha)} · ${escHtml(h.accion)} · ${escHtml(h.responsable || "")}</div><div>${escHtml(h.detalle)}</div></div>`).join("")
+        : `<p style='color:var(--muted);'>${t().histEmpty}</p>`;
+      openModal("historyModal");
+    }
+    function setQuickFilter(val) {
+      document.getElementById("qEstado").value = val;
+      document.querySelectorAll(".kpi").forEach(k => k.classList.remove("active"));
+      const card = document.getElementById("kpi-" + val);
+      if (card) card.classList.add("active");
+      renderTable();
+    }
+    function renderStats() {
+      const L = t();
+      document.getElementById("statTotal").textContent = cajas.length;
+      document.getElementById("statDisp").textContent = cajas.filter(c => c.estado === "Disponible").length;
+      document.getElementById("statCarg").textContent = cajas.filter(c => c.estado === "Cargada").length;
+      document.getElementById("statDan").textContent = cajas.filter(c => c.estado === "Dañada").length;
+      document.getElementById("statTal").textContent = cajas.filter(c => c.estado === "Taller" || c.estado === "En Taller").length;
+      document.getElementById("statOut").textContent = cajas.filter(c => c.estado === "Fuera de Patio").length;
+      document.getElementById("statSeries").textContent = L.kpiSeries(cajas.filter(c => (c.tipo || "").startsWith("TC")).length, cajas.filter(c => (c.tipo || "") === "Serie B").length, cajas.filter(c => (c.tipo || "") === "GNR").length);
+      document.getElementById("statVenc").textContent = L.kpiVenc(cajas.filter(c => evalSemaforo(c.vigencia).code === "RED").length);
+    }
+    function renderTable() {
+      const L = t();
+      const q = document.getElementById("qSearch").value.trim().toUpperCase();
+      const est = document.getElementById("qEstado").value;
+      const pat = document.getElementById("qPatio").value;
+      const tip = document.getElementById("qTipo").value;
+      const sem = document.getElementById("qSemaforo").value;
+      const chkFilter = document.getElementById("qChecklist").value;
+      const todayStr = getLocalTodayStr();
+      const admin = isAdmin();
+
+      const filtered = cajas.filter(c => {
+        const estadoNorm = c.estado === "En Taller" ? "Taller" : c.estado;
+        if (est === "DE" && !c.dobleEstiba) return false;
+        if (est !== "ALL" && est !== "DE" && estadoNorm !== est) return false;
+        if (pat !== "ALL" && c.patio !== pat) return false;
+        if (tip !== "ALL" && c.tipo !== tip) return false;
+        if (sem !== "ALL" && evalSemaforo(c.vigencia).code !== sem) return false;
+        const isCheckedToday = Boolean(c.checklist && c.checklist === todayStr);
+        if (chkFilter === "HOY" && !isCheckedToday) return false;
+        if (chkFilter === "PENDIENTE" && isCheckedToday) return false;
+        if (q && ![c.numero, c.observaciones, (c.danos || []).join(" "), c.patio, c.vigencia, c.checklist].join(" ").toUpperCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("countLabel").textContent = L.countLabel(filtered.length, cajas.length);
+      const tbody = document.getElementById("tbodyCajas");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">${L.noResults}</td></tr>`;
+        return;
+      }
+
+      const pendingSet = getPendingUnitSet();
+      tbody.innerHTML = filtered.map(c => {
+        const estadoNorm = c.estado === "En Taller" ? "Taller" : c.estado;
+        let bCls = "b-ok";
+        if (estadoNorm === "Cargada") bCls = "b-loaded";
+        else if (estadoNorm === "Dañada") bCls = "b-warn";
+        else if (estadoNorm === "Taller") bCls = "b-taller";
+        else if (estadoNorm === "Fuera de Patio") bCls = "b-out";
+        const s = evalSemaforo(c.vigencia);
+        const deBadge = c.dobleEstiba ? `<span class="badge b-de">DE</span>` : "";
+        const pendBadge = pendingSet.has(c.numero) ? `<span class="pending-pill" title="${escHtml(L.pendingBadgeTitle)}">${escHtml(L.pendingBadge)}</span>` : "";
+        const tags = (c.danos || []).map(d => `<span class="tag-mini">${escHtml(trDamageTag(d))}</span>`).join("");
+        const chkVal = c.checklist || "";
+        const numAttr = escAttr(c.numero);
+        const hoyBtn = admin ? `<button type="button" class="btn-chk-hoy" title="${escHtml(L.titleHoy(todayStr))}" onclick="setChecklistToday('${numAttr}')">${L.btnHoy}</button>` : "";
+        const adminBtns = admin ? `<button type="button" class="btn btn-secondary btn-sm" onclick="editCaja('${numAttr}')">${L.btnEditar}</button>` : "";
+        const delBtn = admin ? `<button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteCaja('${numAttr}')">✕</button>` : "";
+        return `<tr>
+          <td class="col-nowrap"><strong>${escHtml(c.numero)}</strong>${deBadge}${pendBadge}</td>
+          <td class="col-nowrap"><span class="badge b-serie">${escHtml(trTipo(c.tipo))}</span><div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">${escHtml(trPatio(c.patio))}</div></td>
+          <td class="col-nowrap"><span class="badge ${bCls}">${escHtml(trEstado(estadoNorm))}</span></td>
+          <td class="col-nowrap" style="font-size:0.76rem;"><div>In: <b>${escHtml(c.fechaIngreso || "—")}</b></div><div>${currentLang === "es" ? "Sal" : "Out"}: <b>${escHtml(c.fechaSalida || "—")}</b></div></td>
+          <td class="col-nowrap"><span class="sem-pill ${s.cls}">${escHtml(s.label)}</span></td>
+          <td class="col-nowrap"><div class="chk-cell-wrap"><input type="date" id="chk-${escHtml(c.numero)}" class="chk-date ${getChecklistColorClass(chkVal)}" value="${escHtml(chkVal)}" ${admin ? "" : "disabled"} onchange="onChecklistChange('${numAttr}', this.value, this)" />${hoyBtn}</div></td>
+          <td class="col-detalle">${tags}<div style="font-size:0.8rem; color:#1e293b;">${escHtml(c.observaciones || "")}</div></td>
+          <td class="col-nowrap"><div class="row-actions">${adminBtns}<button type="button" class="btn btn-secondary btn-sm" onclick="openQR('${numAttr}')">QR</button><button type="button" class="btn btn-secondary btn-sm" onclick="openHistory('${numAttr}')">Hist.</button>${delBtn}</div></td>
+        </tr>`;
+      }).join("");
+    }
+    function renderAll() { renderStats(); renderTable(); }
+    function exportCSV() {
+      const headers = ["Numero","Tipo","Doble_Estiba","Estado","Patio","Danos","Observaciones","Responsable","Ultima_Actualizacion","Fecha_Ingreso","Fecha_Salida","Vigencia","QR_Valor","Checklist"];
+      const rows = cajas.map(c => [c.numero, c.tipo, c.dobleEstiba ? "Sí" : "No", c.estado, c.patio, (c.danos || []).join("; "), c.observaciones || "", c.responsable || "", c.ultimaActualizacion || "", c.fechaIngreso || "", c.fechaSalida || "", c.vigencia || "", c.qrValor || c.numero, c.checklist || ""]);
+      const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `Inventario_Patio_${getLocalTodayStr()}.csv`;
+      a.click();
+    }
+
+    async function promptInstallPWA() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
+      deferredInstallPrompt = null;
+      document.getElementById("btnInstallApp").style.display = "none";
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferredInstallPrompt = e;
+      const btn = document.getElementById("btnInstallApp"); if (btn) btn.style.display = "inline-flex";
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("btnInstallApp"); if (btn) btn.style.display = "none";
+    });
+    window.addEventListener("online", () => {
+      refreshSyncSubtitle();
+      updateManualOfflineUI();
+      if (!currentAuth || !currentAuth.token || manualOffline) return;
+      if (offlineQueue.length > 0) flushOfflineQueue(false);
+      else syncFromCloud(false);
+    });
+    window.addEventListener("offline", () => {
+      lastSyncMode = "offline";
+      updateConnUI("offline");
+      updateManualOfflineUI();
+    });
+    window.addEventListener("load", () => {
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    });
+    window.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.lang = currentLang;
+      offlineQueue = loadOfflineQueue();
+      applyTranslations();
+      const saved = safeGetSession();
+      if (saved && saved.token && saved.sesion) {
+        currentAuth = saved;
+        const cached = loadOfflineCache();
+        if (cached && Array.isArray(cached.items)) {
+          cajas = cached.items;
+          if (cached.config) appConfig = { ...appConfig, ...cached.config };
+          lastServerTime = cached.serverTime || "";
+        }
+        applySessionUI(lastServerTime);
+        if (isEffectivelyOnline()) syncFromCloud(false);
+      }
+      if (!flushTimerId) {
+        flushTimerId = setInterval(() => {
+          if (currentAuth && currentAuth.token && offlineQueue.length > 0 && isEffectivelyOnline() && !isFlushingQueue) {
+            flushOfflineQueue(false);
+          }
+        }, 45000);
+      }
+    });
+  </script>
+</body>
+</html>
