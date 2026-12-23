@@ -1,4 +1,4 @@
-const CACHE_NAME = "cp3-patio-pwa-v1";
+const CACHE_NAME = "cp3-patio-pwa-v3";
 const APP_SHELL = [
   "./",
   "./index.html",

@@ -243,12 +243,59 @@
       background: #fef3c7;
       color: #92400e;
       border-bottom: 1px solid #fcd34d;
-      padding: 7px 16px;
+      padding: 8px 14px;
       font-size: 0.8rem;
       font-weight: 600;
       text-align: center;
     }
-    .offline-banner.show { display: block; }
+    .offline-banner.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .offline-banner.online-pending {
+      background: #e0f2fe;
+      color: #075985;
+      border-bottom-color: #7dd3fc;
+    }
+    .offline-banner button {
+      border: 1px solid currentColor;
+      background: rgba(255,255,255,0.75);
+      color: inherit;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .offline-banner button:hover {
+      background: #ffffff;
+    }
+    .btn-sync-pending {
+      background: #f59e0b !important;
+      color: #0f172a !important;
+      border-color: #fcd34d !important;
+    }
+    .pending-pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .pending-err {
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #b91c1c;
+    }
 
     /* AJUSTE RESPONSIVO PARA CELULAR */
     @media (max-width: 768px) {
@@ -1258,47 +1305,106 @@
     </div>
   </div>
 
+  <!-- Modal Cola Offline / Cambios Pendientes -->
+  <div class="modal-backdrop" id="pendingQueueModal">
+    <div class="modal modal-xl" style="max-width:780px;">
+      <div class="modal-header">
+        <h3 id="pendingModalTitle">Cambios pendientes por sincronizar</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('pendingQueueModal')">✕</button>
+      </div>
+      <div class="modal-body" id="pendingModalBody"></div>
+      <div class="modal-footer">
+        <span id="pendingModalCount" style="font-size:0.78rem; font-weight:700; color:var(--muted);">0 pendientes</span>
+        <div class="modal-footer-actions">
+          <button type="button" id="btnFlushPending" class="btn btn-ok btn-sm" onclick="flushOfflineQueue(true)">Transferir ahora</button>
+          <button type="button" id="btnClosePending" class="btn btn-secondary btn-sm" onclick="closeModal('pendingQueueModal')">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZ9TTQJfayuC3Wg1WlDzkbm3MJyfoZiYdvWBulfsT918xEWclncbiYf54-d5owOTuC/exec";
     const SESSION_KEY = "cp3_auth_session_v1";
     const CACHE_KEY = "cp3_offline_cache_v1";
+    const QUEUE_KEY = "cp3_offline_queue_v1";
     const LANG_KEY = "cp3_lang_v1";
+    const FETCH_TIMEOUT_MS = 15000;
     const LOGO_DATA_URL = "data:image/png;base64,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";
 
     const _memStore = {};
+    function storageRead(key) {
+      try {
+        const v = window.localStorage.getItem(key);
+        if (v !== null) return v;
+      } catch (e) {}
+      try {
+        const v = window.sessionStorage.getItem(key);
+        if (v !== null) return v;
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(_memStore, key) ? _memStore[key] : null;
+    }
+    function storageWrite(key, value) {
+      _memStore[key] = value;
+      try {
+        window.localStorage.setItem(key, value);
+        return;
+      } catch (e) {
+        if (typeof showToast === "function" && typeof t === "function") {
+          showToast(t().localQuotaWarn, "warn");
+        }
+      }
+      try { window.sessionStorage.setItem(key, value); } catch (e) {}
+    }
+    function storageRemove(key) {
+      delete _memStore[key];
+      try { window.localStorage.removeItem(key); } catch (e) {}
+      try { window.sessionStorage.removeItem(key); } catch (e) {}
+    }
     function safeGetSession() {
       try {
-        const raw = window.sessionStorage.getItem(SESSION_KEY) || _memStore[SESSION_KEY];
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return _memStore[SESSION_KEY] ? JSON.parse(_memStore[SESSION_KEY]) : null;
-      }
-    }
-    function safeSetSession(obj) {
-      const str = JSON.stringify(obj);
-      _memStore[SESSION_KEY] = str;
-      try { window.sessionStorage.setItem(SESSION_KEY, str); } catch (e) {}
-    }
-    function safeClearSession() {
-      delete _memStore[SESSION_KEY];
-      delete _memStore[CACHE_KEY];
-      try { window.sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
-      try { window.sessionStorage.removeItem(CACHE_KEY); } catch (e) {}
-    }
-    function saveOfflineCache(items, config, serverTime) {
-      const payload = JSON.stringify({ items: items || [], config: config || {}, serverTime: serverTime || "" });
-      _memStore[CACHE_KEY] = payload;
-      try { window.sessionStorage.setItem(CACHE_KEY, payload); } catch (e) {}
-    }
-    function loadOfflineCache() {
-      try {
-        const raw = window.sessionStorage.getItem(CACHE_KEY) || _memStore[CACHE_KEY];
+        const raw = storageRead(SESSION_KEY);
         return raw ? JSON.parse(raw) : null;
       } catch (e) {
         return null;
       }
+    }
+    function safeSetSession(obj) {
+      storageWrite(SESSION_KEY, JSON.stringify(obj));
+    }
+    function safeClearSession(preserveQueue = false) {
+      storageRemove(SESSION_KEY);
+      storageRemove(CACHE_KEY);
+      if (!preserveQueue) storageRemove(QUEUE_KEY);
+    }
+    function saveOfflineCache(items, config, serverTime) {
+      storageWrite(CACHE_KEY, JSON.stringify({
+        items: items || [],
+        config: config || {},
+        serverTime: serverTime || ""
+      }));
+    }
+    function loadOfflineCache() {
+      try {
+        const raw = storageRead(CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function loadOfflineQueue() {
+      try {
+        const raw = storageRead(QUEUE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveOfflineQueue(list) {
+      storageWrite(QUEUE_KEY, JSON.stringify(Array.isArray(list) ? list : []));
     }
     function getSavedLang() {
       try {
@@ -1342,6 +1448,9 @@
     let lastSyncErr = "";
     let currentReportTab = "status";
     let deferredInstallPrompt = null;
+    let offlineQueue = loadOfflineQueue();
+    let isFlushingQueue = false;
+    let flushTimerId = null;
 
     // =========================================================================
     // DICCIONARIO DE TRADUCCIÓN ESPAÑOL / INGLÉS
@@ -1367,6 +1476,43 @@
         connError: "Error de conexión",
         offlineBanner: "Modo sin conexión: mostrando últimos datos guardados. Reconecta para sincronizar o guardar cambios.",
         offlineActionBlocked: "Sin conexión a internet. Reconecta para guardar cambios.",
+        offlineBannerEmpty: "Sin datos: puedes seguir trabajando. Los cambios se guardarán en este teléfono.",
+        offlineBannerPending: (n) => `Sin datos: ${n} cambio${n === 1 ? "" : "s"} pendiente${n === 1 ? "" : "s"} en este teléfono.`,
+        onlineBannerPending: (n) => `Conexión disponible: ${n} cambio${n === 1 ? "" : "s"} pendiente${n === 1 ? "" : "s"} por transferir.`,
+        btnViewPending: "Ver pendientes",
+        btnTransferNow: "Transferir ahora",
+        btnSyncPending: (n) => `Sincronizar (${n})`,
+        connFlushing: "Transfiriendo...",
+        connPendingPill: (n) => `${n} pend.`,
+        offlineReplaceBlocked: "La importación masiva desde Excel requiere conexión a internet.",
+        toastQueuedChecklist: (n, d) => `Checklist ${n} guardado en el teléfono${d ? " (" + d + ")" : ""}. Se subirá al recuperar red.`,
+        toastQueuedUnit: (n) => `Unidad ${n} guardada en el teléfono. Se subirá al recuperar red.`,
+        toastQueuedDelete: (n) => `Baja de ${n} en cola offline. Se aplicará al recuperar red.`,
+        toastQueueFlushed: (n) => `${n} cambio${n === 1 ? "" : "s"} transferido${n === 1 ? "" : "s"} a Google Sheets`,
+        toastQueuePartial: (ok, rem) => `Se transfirieron ${ok}; quedan ${rem} pendiente${rem === 1 ? "" : "s"}.`,
+        toastQueueEmpty: "No hay cambios pendientes por transferir.",
+        pendingModalTitle: "Cambios pendientes por sincronizar",
+        pendingEmpty: "Todos los cambios ya están sincronizados con Google Sheets.",
+        pendingCountLabel: (n) => `${n} pendiente${n === 1 ? "" : "s"}`,
+        pendingBadge: "Pend.",
+        pendingBadgeTitle: "Cambio guardado localmente, pendiente de subir a Google Sheets",
+        pendingColTime: "Hora",
+        pendingColUnit: "Económico",
+        pendingColAction: "Acción",
+        pendingColDetail: "Detalle",
+        btnDiscardOp: "Descartar",
+        discardOpTitle: "Descartar cambio pendiente",
+        discardOpMsg: (num) => `¿Quitar de la cola el cambio pendiente de ${num}? Al sincronizar con Sheets se recuperará el estado del servidor.`,
+        logoutPendingTitle: "Cambios sin transferir",
+        logoutPendingMsg: (n) => `Tienes ${n} cambio${n === 1 ? "" : "s"} guardado${n === 1 ? "" : "s"} solo en este teléfono. Si sales ahora se perderán.`,
+        btnLogoutAnyway: "Salir y perder cambios",
+        actChecklist: "Checklist",
+        actUpsert: "Guardar / Editar",
+        actDelete: "Baja / Eliminar",
+        localHistTag: "Offline",
+        flushingSub: (cur, tot) => `Transfiriendo cambio ${cur} de ${tot}...`,
+        localQuotaWarn: "Almacenamiento local lleno. Conéctate para sincronizar cuanto antes.",
+        pendingServerErr: "Error del servidor",
         offlineSub: (t, n) => `Sin conexión · Caché: ${t || "—"} · ${n} unidades`,
         syncedSub: (t, n) => `Sincronizado: ${t} · ${n} unidades`,
         updatedSub: (t, n) => `Actualizado: ${t} · ${n} unidades`,
@@ -1587,6 +1733,43 @@
         connError: "Connection error",
         offlineBanner: "Offline mode: showing last cached data. Reconnect to sync or save changes.",
         offlineActionBlocked: "No internet connection. Reconnect to save changes.",
+        offlineBannerEmpty: "Offline: you can keep working. Changes will be saved on this phone.",
+        offlineBannerPending: (n) => `Offline: ${n} pending change${n === 1 ? "" : "s"} saved on this phone.`,
+        onlineBannerPending: (n) => `Back online: ${n} pending change${n === 1 ? "" : "s"} ready to upload.`,
+        btnViewPending: "View pending",
+        btnTransferNow: "Upload now",
+        btnSyncPending: (n) => `Sync (${n})`,
+        connFlushing: "Uploading...",
+        connPendingPill: (n) => `${n} pend.`,
+        offlineReplaceBlocked: "Bulk Excel import requires an active internet connection.",
+        toastQueuedChecklist: (n, d) => `Checklist ${n} saved locally${d ? " (" + d + ")" : ""}. Will upload when online.`,
+        toastQueuedUnit: (n) => `Unit ${n} saved locally. Will upload when online.`,
+        toastQueuedDelete: (n) => `Deletion of ${n} queued offline. Will apply when online.`,
+        toastQueueFlushed: (n) => `${n} change${n === 1 ? "" : "s"} uploaded to Google Sheets`,
+        toastQueuePartial: (ok, rem) => `Uploaded ${ok}; ${rem} remaining in queue.`,
+        toastQueueEmpty: "No pending changes to upload.",
+        pendingModalTitle: "Pending changes to sync",
+        pendingEmpty: "All changes are synced with Google Sheets.",
+        pendingCountLabel: (n) => `${n} pending`,
+        pendingBadge: "Pend.",
+        pendingBadgeTitle: "Saved locally, waiting to sync to Google Sheets",
+        pendingColTime: "Time",
+        pendingColUnit: "Unit #",
+        pendingColAction: "Action",
+        pendingColDetail: "Detail",
+        btnDiscardOp: "Discard",
+        discardOpTitle: "Discard pending change",
+        discardOpMsg: (num) => `Remove the queued change for ${num}? Server state will be restored on the next sync.`,
+        logoutPendingTitle: "Unsynced changes",
+        logoutPendingMsg: (n) => `You have ${n} change${n === 1 ? "" : "s"} stored only on this phone. Logging out will discard them.`,
+        btnLogoutAnyway: "Log out anyway",
+        actChecklist: "Checklist",
+        actUpsert: "Save / Edit",
+        actDelete: "Delete",
+        localHistTag: "Offline",
+        flushingSub: (cur, tot) => `Uploading change ${cur} of ${tot}...`,
+        localQuotaWarn: "Local storage is full. Reconnect to sync soon.",
+        pendingServerErr: "Server error",
         offlineSub: (t, n) => `Offline · Cache: ${t || "—"} · ${n} units`,
         syncedSub: (t, n) => `Synced: ${t} · ${n} units`,
         updatedSub: (t, n) => `Updated: ${t} · ${n} units`,
@@ -1842,9 +2025,10 @@
       document.getElementById("btnSync").textContent = L.btnSync;
       document.getElementById("btnAbout").textContent = L.btnAbout;
       document.getElementById("btnLogout").textContent = L.btnLogout;
-      document.getElementById("offlineBanner").textContent = L.offlineBanner;
-
       refreshSyncSubtitle();
+      if (document.getElementById("pendingQueueModal").classList.contains("open")) {
+        renderPendingQueueModal();
+      }
 
       // KPIs
       document.getElementById("kpiLblAll").textContent = L.kpiAll;
@@ -2065,12 +2249,318 @@
       return (checklistDateStr && checklistDateStr === today) ? "chk-green" : "chk-red";
     }
 
-    function ensureOnlineForWrite() {
-      if (!navigator.onLine) {
-        showToast(t().offlineActionBlocked, "warn");
-        return false;
+    // =========================================================================
+    // MOTOR OFFLINE: COLA FIFO PERSISTENTE EN LOCALSTORAGE + TIMEOUT DE RED
+    // =========================================================================
+    function getLocalTimestampStr() {
+      const d = new Date();
+      return `${getLocalTodayStr()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
       }
-      return true;
+    }
+
+    function isNetworkFailure(err) {
+      if (!navigator.onLine) return true;
+      if (!err) return false;
+      const name = String(err.name || "");
+      const msg = String(err.message || "").toLowerCase();
+      return (
+        name === "AbortError" ||
+        name === "TypeError" ||
+        msg.includes("failed to fetch") ||
+        msg.includes("network") ||
+        msg.includes("timeout") ||
+        msg.includes("load failed")
+      );
+    }
+
+    function getPendingUnitSet() {
+      return new Set(offlineQueue.map(op => op.numero).filter(Boolean));
+    }
+
+    function formatOpActionLabel(action) {
+      const L = t();
+      if (action === "update_checklist") return L.actChecklist;
+      if (action === "upsert") return L.actUpsert;
+      if (action === "delete") return L.actDelete;
+      return action;
+    }
+
+    function formatOpDetail(op) {
+      const p = op.payload || {};
+      if (op.action === "update_checklist") {
+        return p.checklist ? `Checklist: ${p.checklist}` : "Checklist: —";
+      }
+      if (op.action === "upsert" && p.item) {
+        return `${trEstado(p.item.estado)} · ${trPatio(p.item.patio)}${p.item.checklist ? " · Chk: " + p.item.checklist : ""}`;
+      }
+      if (op.action === "delete") return t().actDelete;
+      return "";
+    }
+
+    function enqueueOfflineOp(payload) {
+      const { token, ...cleanPayload } = payload || {};
+      const numero = String(cleanPayload.numero || (cleanPayload.item && cleanPayload.item.numero) || "").trim().toUpperCase();
+      const op = {
+        id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        createdAt: new Date().toISOString(),
+        localTime: getLocalTimestampStr(),
+        usuario: (currentAuth && currentAuth.sesion && currentAuth.sesion.nombre) || "",
+        action: cleanPayload.action,
+        numero,
+        payload: cleanPayload,
+        lastError: ""
+      };
+
+      let lastIdx = -1;
+      for (let i = offlineQueue.length - 1; i >= 0; i--) {
+        if (offlineQueue[i].numero === numero) {
+          lastIdx = i;
+          break;
+        }
+      }
+      if (lastIdx >= 0 && offlineQueue[lastIdx].action === op.action && (op.action === "update_checklist" || op.action === "upsert")) {
+        offlineQueue[lastIdx] = op;
+      } else {
+        offlineQueue.push(op);
+      }
+
+      saveOfflineQueue(offlineQueue);
+      return op;
+    }
+
+    function applyOpToLocalCajas(op, list) {
+      if (!Array.isArray(list)) return list;
+      const num = op.numero;
+      const tag = t().localHistTag;
+
+      if (op.action === "update_checklist") {
+        const target = list.find(c => c.numero === num);
+        if (target) {
+          const next = String(op.payload.checklist || "").trim();
+          target.checklist = next;
+          target.responsable = op.usuario || target.responsable || "";
+          target.ultimaActualizacion = op.localTime;
+          const hist = Array.isArray(target.historial) ? target.historial : [];
+          const det = next ? `${next} [${tag}]` : `Limpiado [${tag}]`;
+          hist.push({ fecha: op.localTime, accion: "CHECKLIST", responsable: op.usuario || "", detalle: det });
+          target.historial = hist.slice(-25);
+        }
+      } else if (op.action === "upsert") {
+        const item = op.payload.item || {};
+        const idx = list.findIndex(c => c.numero === num);
+        if (idx >= 0) {
+          const prev = list[idx];
+          const hist = Array.isArray(prev.historial) ? [...prev.historial] : [];
+          hist.push({
+            fecha: op.localTime,
+            accion: "EDICION",
+            responsable: op.usuario || "",
+            detalle: `${item.estado || prev.estado} · ${item.patio || prev.patio} [${tag}]`
+          });
+          list[idx] = {
+            ...prev,
+            ...item,
+            numero: num,
+            responsable: op.usuario || prev.responsable || "",
+            ultimaActualizacion: op.localTime,
+            historial: hist.slice(-25)
+          };
+        } else {
+          list.unshift({
+            ...item,
+            numero: num,
+            responsable: op.usuario || "",
+            ultimaActualizacion: op.localTime,
+            historial: [{
+              fecha: op.localTime,
+              accion: "ALTA",
+              responsable: op.usuario || "",
+              detalle: `${item.estado || "Disponible"} · ${item.patio || "Patio 1"} [${tag}]`
+            }]
+          });
+        }
+      } else if (op.action === "delete") {
+        const idx = list.findIndex(c => c.numero === num);
+        if (idx >= 0) list.splice(idx, 1);
+      }
+      return list;
+    }
+
+    function reapplyPendingQueue(baseItems) {
+      const cloned = (baseItems || []).map(item => ({
+        ...item,
+        danos: Array.isArray(item.danos) ? [...item.danos] : [],
+        historial: Array.isArray(item.historial) ? [...item.historial] : []
+      }));
+      offlineQueue.forEach(op => applyOpToLocalCajas(op, cloned));
+      return cloned;
+    }
+
+    function openPendingQueueModal() {
+      renderPendingQueueModal();
+      openModal("pendingQueueModal");
+    }
+
+    function renderPendingQueueModal() {
+      const L = t();
+      document.getElementById("pendingModalTitle").textContent = L.pendingModalTitle;
+      document.getElementById("pendingModalCount").textContent = L.pendingCountLabel(offlineQueue.length);
+      const flushBtn = document.getElementById("btnFlushPending");
+      if (flushBtn) {
+        flushBtn.textContent = L.btnTransferNow;
+        flushBtn.disabled = offlineQueue.length === 0 || !navigator.onLine || isFlushingQueue;
+      }
+      document.getElementById("btnClosePending").textContent = L.btnClose;
+
+      const body = document.getElementById("pendingModalBody");
+      if (offlineQueue.length === 0) {
+        body.innerHTML = `<p style="color:var(--muted);text-align:center;padding:18px 8px;">${escHtml(L.pendingEmpty)}</p>`;
+        return;
+      }
+
+      body.innerHTML = `<div class="rep-table-wrap"><table>
+        <thead><tr>
+          <th>${escHtml(L.pendingColTime)}</th>
+          <th>${escHtml(L.pendingColUnit)}</th>
+          <th>${escHtml(L.pendingColAction)}</th>
+          <th>${escHtml(L.pendingColDetail)}</th>
+          <th></th>
+        </tr></thead>
+        <tbody>
+          ${offlineQueue.map(op => `<tr>
+            <td class="col-nowrap" style="font-size:0.75rem;">${escHtml(op.localTime || "")}</td>
+            <td class="col-nowrap"><strong>${escHtml(op.numero || "—")}</strong></td>
+            <td class="col-nowrap"><span class="badge b-warn">${escHtml(formatOpActionLabel(op.action))}</span></td>
+            <td style="font-size:0.76rem;">
+              <div>${escHtml(formatOpDetail(op))}</div>
+              ${op.lastError ? `<div class="pending-err">${escHtml(L.pendingServerErr)}: ${escHtml(op.lastError)}</div>` : ""}
+            </td>
+            <td class="col-nowrap"><button type="button" class="btn btn-danger-soft btn-sm" onclick="discardPendingOp('${escAttr(op.id)}')">${escHtml(L.btnDiscardOp)}</button></td>
+          </tr>`).join("")}
+        </tbody>
+      </table></div>`;
+    }
+
+    async function discardPendingOp(id) {
+      const op = offlineQueue.find(x => x.id === id);
+      if (!op) return;
+      const L = t();
+      const ok = await customConfirm(L.discardOpTitle, L.discardOpMsg(op.numero), L.btnDiscardOp, true);
+      if (!ok) return;
+      offlineQueue = offlineQueue.filter(x => x.id !== id);
+      saveOfflineQueue(offlineQueue);
+      refreshSyncSubtitle();
+      renderPendingQueueModal();
+      renderAll();
+      if (offlineQueue.length === 0 && navigator.onLine) {
+        syncFromCloud(false);
+      }
+    }
+
+    async function flushOfflineQueue(manual = false) {
+      if (!currentAuth || !currentAuth.token) return { sent: 0, remaining: offlineQueue.length };
+      if (offlineQueue.length === 0) {
+        if (manual) showToast(t().toastQueueEmpty, "ok");
+        return { sent: 0, remaining: 0 };
+      }
+      if (!isAdmin()) return { sent: 0, remaining: offlineQueue.length };
+      if (!navigator.onLine) {
+        lastSyncMode = "offline";
+        updateConnUI("offline");
+        if (manual) showToast(t().offlineBannerPending(offlineQueue.length), "warn");
+        return { sent: 0, remaining: offlineQueue.length };
+      }
+      if (isFlushingQueue) return { sent: 0, remaining: offlineQueue.length };
+
+      isFlushingQueue = true;
+      lastSyncMode = "flushing";
+      updateConnUI("syncing");
+
+      let sentCount = 0;
+      let latestItems = null;
+      let latestConfig = null;
+      let latestTime = "";
+      let networkStopped = false;
+      const totalInitial = offlineQueue.length;
+      const kept = [];
+
+      for (let i = 0; i < offlineQueue.length; i++) {
+        const op = offlineQueue[i];
+        document.getElementById("syncSubtitle").textContent = t().flushingSub(i + 1, totalInitial);
+        try {
+          const resp = await fetchWithTimeout(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ ...op.payload, token: currentAuth.token })
+          });
+          const data = await resp.json();
+          if (data.authError) {
+            kept.push(...offlineQueue.slice(i));
+            offlineQueue = kept;
+            saveOfflineQueue(offlineQueue);
+            isFlushingQueue = false;
+            logout(true);
+            return { sent: sentCount, remaining: offlineQueue.length, authError: true };
+          }
+          if (!data.ok) {
+            kept.push({ ...op, lastError: data.error || "Server rejected" });
+            continue;
+          }
+          sentCount++;
+          if (Array.isArray(data.items)) latestItems = data.items;
+          if (data.config) latestConfig = data.config;
+          if (data.serverTime) latestTime = data.serverTime;
+        } catch (err) {
+          if (isNetworkFailure(err)) {
+            kept.push(...offlineQueue.slice(i));
+            networkStopped = true;
+            break;
+          }
+          kept.push({ ...op, lastError: err.message || "Error" });
+        }
+      }
+
+      offlineQueue = kept;
+      saveOfflineQueue(offlineQueue);
+
+      if (latestItems) {
+        cajas = offlineQueue.length > 0 ? reapplyPendingQueue(latestItems) : latestItems;
+      }
+      if (latestConfig) appConfig = { ...appConfig, ...latestConfig };
+      if (latestTime) lastServerTime = latestTime;
+      saveOfflineCache(cajas, appConfig, lastServerTime);
+
+      isFlushingQueue = false;
+      if (offlineQueue.length === 0) {
+        lastSyncMode = "updated";
+        updateConnUI("online");
+        if (sentCount > 0) showToast(t().toastQueueFlushed(sentCount), "ok");
+      } else {
+        lastSyncMode = (!navigator.onLine || networkStopped) ? "offline" : "pending";
+        updateConnUI("offline");
+        if (manual || sentCount > 0) {
+          showToast(t().toastQueuePartial(sentCount, offlineQueue.length), "warn");
+        }
+      }
+
+      renderAll();
+      if (document.getElementById("checklistReportModal").classList.contains("open")) {
+        renderChecklistReport();
+      }
+      if (document.getElementById("pendingQueueModal").classList.contains("open")) {
+        renderPendingQueueModal();
+      }
+      return { sent: sentCount, remaining: offlineQueue.length };
     }
 
     // =========================================================================
@@ -2094,7 +2584,7 @@
       btn.textContent = t().btnLoginChecking;
 
       try {
-        const resp = await fetch(GOOGLE_SCRIPT_URL, {
+        const resp = await fetchWithTimeout(GOOGLE_SCRIPT_URL, {
           method: "POST",
           redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -2110,10 +2600,16 @@
 
         cajas = Array.isArray(data.items) ? data.items : [];
         if (data.config) appConfig = { ...appConfig, ...data.config };
+        if (offlineQueue.length > 0 && data.sesion && data.sesion.rol === "ADMIN") {
+          cajas = reapplyPendingQueue(cajas);
+        }
         saveOfflineCache(cajas, appConfig, data.serverTime || "");
 
         applySessionUI(data.serverTime);
         document.getElementById("loginPass").value = "";
+        if (offlineQueue.length > 0 && isAdmin()) {
+          flushOfflineQueue(false);
+        }
       } catch (err) {
         errBox.textContent = err.message;
         errBox.classList.add("show");
@@ -2145,19 +2641,31 @@
       }
 
       lastServerTime = serverTime || lastServerTime || "";
-      lastSyncMode = navigator.onLine ? "synced" : "offline";
-      updateConnUI(navigator.onLine ? "online" : "offline");
+      lastSyncMode = !navigator.onLine ? "offline" : (offlineQueue.length > 0 ? "pending" : "synced");
+      updateConnUI((!navigator.onLine || offlineQueue.length > 0) ? "offline" : "online");
       resetForm();
       applyTranslations();
     }
 
-    function logout(expired = false) {
+    async function logout(expired = false) {
+      if (!expired && offlineQueue.length > 0) {
+        const L = t();
+        const ok = await customConfirm(
+          L.logoutPendingTitle,
+          L.logoutPendingMsg(offlineQueue.length),
+          L.btnLogoutAnyway,
+          true
+        );
+        if (!ok) return;
+      }
       currentAuth = null;
       cajas = [];
       lastServerTime = "";
-      safeClearSession();
+      if (!expired) offlineQueue = [];
+      safeClearSession(expired);
       closeMobileMenu();
       closeModal("checklistReportModal");
+      closeModal("pendingQueueModal");
       document.body.classList.remove("role-readonly");
       document.getElementById("appShell").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
@@ -2178,13 +2686,43 @@
       const subEl = document.getElementById("syncSubtitle");
       const connEl = document.getElementById("connText");
       const offBan = document.getElementById("offlineBanner");
+      const syncBtn = document.getElementById("btnSync");
       if (!subEl || !connEl) return;
 
-      if (offBan) offBan.classList.toggle("show", !navigator.onLine);
+      const pending = offlineQueue.length;
 
-      if (!navigator.onLine || lastSyncMode === "offline") {
-        connEl.textContent = L.connOfflinePill;
+      if (syncBtn) {
+        syncBtn.textContent = pending > 0 ? L.btnSyncPending(pending) : L.btnSync;
+        syncBtn.classList.toggle("btn-sync-pending", pending > 0);
+      }
+
+      if (offBan) {
+        if (!navigator.onLine) {
+          offBan.className = "offline-banner show";
+          const msg = pending > 0 ? L.offlineBannerPending(pending) : L.offlineBannerEmpty;
+          const btn = pending > 0
+            ? `<button type="button" onclick="openPendingQueueModal()">${escHtml(L.btnViewPending)}</button>`
+            : "";
+          offBan.innerHTML = `<span>${escHtml(msg)}</span>${btn}`;
+        } else if (pending > 0) {
+          offBan.className = "offline-banner show online-pending";
+          offBan.innerHTML = `<span>${escHtml(L.onlineBannerPending(pending))}</span>` +
+            `<button type="button" onclick="flushOfflineQueue(true)">${escHtml(L.btnTransferNow)}</button>` +
+            `<button type="button" onclick="openPendingQueueModal()">${escHtml(L.btnViewPending)}</button>`;
+        } else {
+          offBan.className = "offline-banner";
+          offBan.innerHTML = "";
+        }
+      }
+
+      if (lastSyncMode === "flushing") {
+        connEl.textContent = L.connFlushing;
+      } else if (!navigator.onLine || lastSyncMode === "offline") {
+        connEl.textContent = pending > 0 ? L.connPendingPill(pending) : L.connOfflinePill;
         subEl.textContent = L.offlineSub(lastServerTime, cajas.length);
+      } else if (pending > 0) {
+        connEl.textContent = L.connPendingPill(pending);
+        subEl.textContent = L.onlineBannerPending(pending);
       } else if (lastSyncMode === "connecting") {
         connEl.textContent = L.connOnlinePill;
         subEl.textContent = L.connConnecting;
@@ -2213,17 +2751,27 @@
 
     async function syncFromCloud(manual = false) {
       if (!currentAuth || !currentAuth.token) return;
+      if (offlineQueue.length > 0) {
+        if (!navigator.onLine) {
+          lastSyncMode = "offline";
+          updateConnUI("offline");
+          if (manual) showToast(t().offlineBannerPending(offlineQueue.length), "warn");
+          return;
+        }
+        const res = await flushOfflineQueue(manual);
+        if (res.remaining > 0 || res.sent > 0 || res.authError) return;
+      }
       if (!navigator.onLine) {
         lastSyncMode = "offline";
         updateConnUI("offline");
-        if (manual) showToast(t().offlineActionBlocked, "warn");
+        if (manual) showToast(t().offlineBannerEmpty, "warn");
         return;
       }
       lastSyncMode = "syncing";
       updateConnUI("syncing");
       try {
         const sep = GOOGLE_SCRIPT_URL.includes("?") ? "&" : "?";
-        const resp = await fetch(`${GOOGLE_SCRIPT_URL}${sep}token=${encodeURIComponent(currentAuth.token)}&t=${Date.now()}`, {
+        const resp = await fetchWithTimeout(`${GOOGLE_SCRIPT_URL}${sep}token=${encodeURIComponent(currentAuth.token)}&t=${Date.now()}`, {
           method: "GET",
           redirect: "follow"
         });
@@ -2235,49 +2783,87 @@
         if (!data.ok) throw new Error(data.error || "Server error");
 
         cajas = Array.isArray(data.items) ? data.items : [];
+        if (offlineQueue.length > 0) cajas = reapplyPendingQueue(cajas);
         if (data.config) appConfig = { ...appConfig, ...data.config };
         lastServerTime = data.serverTime || "";
         saveOfflineCache(cajas, appConfig, lastServerTime);
-        lastSyncMode = "synced";
-        updateConnUI("online");
+        lastSyncMode = offlineQueue.length > 0 ? "pending" : "synced";
+        updateConnUI(offlineQueue.length > 0 ? "offline" : "online");
         renderAll();
         if (document.getElementById("checklistReportModal").classList.contains("open")) {
           renderChecklistReport();
         }
         if (manual) showToast(t().toastSynced, "ok");
       } catch (err) {
-        lastSyncMode = navigator.onLine ? "error" : "offline";
+        lastSyncMode = isNetworkFailure(err) ? "offline" : "error";
         lastSyncErr = err.message;
-        updateConnUI(navigator.onLine ? "error" : "offline");
+        updateConnUI(isNetworkFailure(err) ? "offline" : "error");
         if (manual) showToast("Error: " + err.message, "err");
       }
     }
 
-    async function postToCloud(payload) {
+    async function postToCloud(payload, opts = {}) {
       if (!isAdmin()) throw new Error("Read-only mode.");
-      if (!navigator.onLine) throw new Error(t().offlineActionBlocked);
+      const queueable = opts.queueable !== false &&
+        ["update_checklist", "upsert", "delete"].includes(payload.action);
+
+      const queueLocally = () => {
+        const op = enqueueOfflineOp(payload);
+        applyOpToLocalCajas(op, cajas);
+        saveOfflineCache(cajas, appConfig, lastServerTime);
+        lastSyncMode = navigator.onLine ? "pending" : "offline";
+        updateConnUI("offline");
+        return { ok: true, queued: true, op };
+      };
+
+      if (!navigator.onLine) {
+        if (queueable) return queueLocally();
+        throw new Error(t().offlineReplaceBlocked);
+      }
+
+      if (queueable && offlineQueue.length > 0) {
+        const res = queueLocally();
+        if (!isFlushingQueue) flushOfflineQueue(false);
+        return res;
+      }
+
       lastSyncMode = "saving";
       updateConnUI("syncing");
-      const resp = await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ ...payload, token: currentAuth.token })
-      });
-      const data = await resp.json();
-      if (data.authError) {
-        logout(true);
-        throw new Error(t().sessionExpired);
-      }
-      if (!data.ok) throw new Error(data.error || "Error");
+      try {
+        const resp = await fetchWithTimeout(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ ...payload, token: currentAuth.token })
+        });
+        const data = await resp.json();
+        if (data.authError) {
+          logout(true);
+          throw new Error(t().sessionExpired);
+        }
+        if (!data.ok) throw new Error(data.error || "Error");
 
-      cajas = Array.isArray(data.items) ? data.items : cajas;
-      if (data.config) appConfig = { ...appConfig, ...data.config };
-      lastServerTime = data.serverTime || "";
-      saveOfflineCache(cajas, appConfig, lastServerTime);
-      lastSyncMode = "updated";
-      updateConnUI("online");
-      return data;
+        cajas = Array.isArray(data.items) ? data.items : cajas;
+        if (data.config) appConfig = { ...appConfig, ...data.config };
+        lastServerTime = data.serverTime || "";
+        if (offlineQueue.length > 0) {
+          cajas = reapplyPendingQueue(cajas);
+          lastSyncMode = "pending";
+        } else {
+          lastSyncMode = "updated";
+        }
+        saveOfflineCache(cajas, appConfig, lastServerTime);
+        updateConnUI(offlineQueue.length > 0 ? "offline" : "online");
+        return data;
+      } catch (err) {
+        if (queueable && isNetworkFailure(err)) {
+          return queueLocally();
+        }
+        lastSyncMode = navigator.onLine ? (offlineQueue.length > 0 ? "pending" : "error") : "offline";
+        lastSyncErr = err.message;
+        updateConnUI(navigator.onLine ? "error" : "offline");
+        throw err;
+      }
     }
 
     // =========================================================================
@@ -2285,20 +2871,12 @@
     // =========================================================================
     async function onChecklistChange(numero, newDate, inputEl) {
       if (!isAdmin()) return;
-      if (!ensureOnlineForWrite()) {
-        renderTable();
-        return;
-      }
       const cleanDate = String(newDate || "").trim();
-      const target = cajas.find(c => c.numero === numero);
-      const prevDate = target ? (target.checklist || "") : "";
       if (inputEl) {
         inputEl.className = "chk-date " + getChecklistColorClass(cleanDate);
       }
-      if (target) target.checklist = cleanDate;
-
       try {
-        await postToCloud({
+        const res = await postToCloud({
           action: "update_checklist",
           numero: numero,
           checklist: cleanDate
@@ -2307,9 +2885,11 @@
         if (document.getElementById("checklistReportModal").classList.contains("open")) {
           renderChecklistReport();
         }
-        showToast(t().toastChkSaved(numero, cleanDate), "ok");
+        showToast(
+          res && res.queued ? t().toastQueuedChecklist(numero, cleanDate) : t().toastChkSaved(numero, cleanDate),
+          res && res.queued ? "warn" : "ok"
+        );
       } catch (err) {
-        if (target) target.checklist = prevDate;
         showToast("Error: " + err.message, "err");
         renderTable();
       }
@@ -3034,7 +3614,10 @@
 
     async function uploadParsedExcel() {
       if (!isAdmin() || parsedExcelItems.length === 0) return;
-      if (!ensureOnlineForWrite()) return;
+      if (!navigator.onLine) {
+        showToast(t().offlineReplaceBlocked, "warn");
+        return;
+      }
       const mode = document.getElementById("excelMode").value;
       const btn = document.getElementById("btnUploadExcel");
       btn.disabled = true;
@@ -3044,7 +3627,7 @@
           action: mode,
           items: parsedExcelItems,
           note: `Actualización desde archivo Excel (${parsedExcelItems.length} unidades)`
-        });
+        }, { queueable: false });
         closeModal("excelModal");
         renderAll();
         showToast(t().toastExcelOk(parsedExcelItems.length), "ok");
@@ -3139,7 +3722,6 @@
     async function handleFormSubmit(e) {
       e.preventDefault();
       if (!isAdmin()) return;
-      if (!ensureOnlineForWrite()) return;
       const numero = document.getElementById("fNumero").value.trim().toUpperCase();
       if (!numero) return;
 
@@ -3161,8 +3743,11 @@
       const btn = document.getElementById("btnSubmit");
       btn.disabled = true;
       try {
-        await postToCloud({ action: "upsert", item: item });
-        showToast(t().toastUnitSaved(numero), "ok");
+        const res = await postToCloud({ action: "upsert", item: item });
+        showToast(
+          res && res.queued ? t().toastQueuedUnit(numero) : t().toastUnitSaved(numero),
+          res && res.queued ? "warn" : "ok"
+        );
         resetForm();
         renderAll();
       } catch (err) {
@@ -3174,7 +3759,6 @@
 
     async function deleteCaja(numero) {
       if (!isAdmin()) return;
-      if (!ensureOnlineForWrite()) return;
       const L = t();
       const ok = await customConfirm(
         L.delTitle(numero),
@@ -3185,8 +3769,11 @@
       if (!ok) return;
 
       try {
-        await postToCloud({ action: "delete", numero: numero });
-        showToast(L.toastUnitDeleted(numero), "ok");
+        const res = await postToCloud({ action: "delete", numero: numero });
+        showToast(
+          res && res.queued ? t().toastQueuedDelete(numero) : L.toastUnitDeleted(numero),
+          res && res.queued ? "warn" : "ok"
+        );
         renderAll();
       } catch (err) {
         showToast("Error: " + err.message, "err");
@@ -3289,6 +3876,7 @@
         return;
       }
 
+      const pendingSet = getPendingUnitSet();
       tbody.innerHTML = filtered.map(c => {
         const estadoNorm = c.estado === "En Taller" ? "Taller" : c.estado;
         let bCls = "b-ok";
@@ -3299,6 +3887,9 @@
 
         const s = evalSemaforo(c.vigencia);
         const deBadge = c.dobleEstiba ? `<span class="badge b-de">DE</span>` : "";
+        const pendBadge = pendingSet.has(c.numero)
+          ? `<span class="pending-pill" title="${escHtml(L.pendingBadgeTitle)}">${escHtml(L.pendingBadge)}</span>`
+          : "";
         const tags = (c.danos || []).map(d => `<span class="tag-mini">${escHtml(trDamageTag(d))}</span>`).join("");
 
         const chkVal = c.checklist || "";
@@ -3316,7 +3907,7 @@
           : "";
 
         return `<tr>
-          <td class="col-nowrap"><strong>${escHtml(c.numero)}</strong>${deBadge}</td>
+          <td class="col-nowrap"><strong>${escHtml(c.numero)}</strong>${deBadge}${pendBadge}</td>
           <td class="col-nowrap"><span class="badge b-serie">${escHtml(trTipo(c.tipo))}</span><div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">${escHtml(trPatio(c.patio))}</div></td>
           <td class="col-nowrap"><span class="badge ${bCls}">${escHtml(trEstado(estadoNorm))}</span></td>
           <td class="col-nowrap" style="font-size:0.76rem;">
@@ -3391,7 +3982,10 @@
 
     window.addEventListener("online", () => {
       refreshSyncSubtitle();
-      if (currentAuth && currentAuth.token) {
+      if (!currentAuth || !currentAuth.token) return;
+      if (offlineQueue.length > 0) {
+        flushOfflineQueue(false);
+      } else {
         syncFromCloud(false);
       }
     });
@@ -3409,6 +4003,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       document.documentElement.lang = currentLang;
+      offlineQueue = loadOfflineQueue();
       applyTranslations();
       const saved = safeGetSession();
       if (saved && saved.token && saved.sesion) {
@@ -3421,6 +4016,13 @@
         }
         applySessionUI(lastServerTime);
         syncFromCloud(false);
+      }
+      if (!flushTimerId) {
+        flushTimerId = setInterval(() => {
+          if (currentAuth && currentAuth.token && offlineQueue.length > 0 && navigator.onLine && !isFlushingQueue) {
+            flushOfflineQueue(false);
+          }
+        }, 45000);
       }
     });
   </script>
